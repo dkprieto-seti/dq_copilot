@@ -1,4 +1,12 @@
-# DQ Copilot – versión 1.2
+# DQ Copilot – Asistente de Calidad de Datos
+
+DQ Copilot automatiza la conversión de reglas de calidad escritas por negocio en lenguaje natural a configuraciones técnicas compatibles con Dataplex Data Quality.
+
+Lee las reglas y los metadatos de las tablas desde BigQuery. Resuelve las reglas estándar con un catálogo de plantillas reutilizables y usa Gemini (Vertex AI) solo para las reglas complejas que no tienen una plantilla aplicable. Después valida columnas, tipos de datos, expresiones SQL y estructura, y genera los archivos YAML que se guardan en Cloud Storage para revisión humana antes de desplegarse con Jenkins y Terraform.
+
+**Objetivo:** reducir el tiempo de implementación de las reglas, estandarizar su generación y conservar la trazabilidad, sin despliegues autónomos de reglas sin aprobación humana.
+
+> **⚠️ Nota importante:** Este asistente no puede ejecutarse en cualquier ambiente. Utiliza información del cliente y sus datos de entrada (reglas, metadatos y tablas) pertenecen al cliente, por lo que solo es funcional dentro del ambiente del cliente.
 
 Genera `rules/<dominio>/<dominio>.yaml`, el archivo que lee el proyecto Terraform `Automatizacion`
 (`rules_file_parsing.tf` + `dataplex_calidad.tf`), para **un dominio por ejecución**.
@@ -97,9 +105,3 @@ datasets de las vistas; `roles/aiplatform.user`; `roles/storage.objectCreator` s
 Variables opcionales (ver `dq_copilot/config.py`): `BQ_DATASET_METADATOS`, `BQ_TABLA_REGLAS`, `BQ_TABLA_ATRIBUTOS`,
 `BQ_TABLA_DOMINIOS`, `PATRON_DATASET_VISTA`, `PATRON_TABLA_VISTA`, `ESTADOS_REGLA_EXCLUIDOS` (por defecto `0`),
 `CONCILIAR_LISTAS`, `VALIDAR_DRY_RUN`, `GEMINI_CONCURRENCIA`, `BQ_CONCURRENCIA`, `GEMINI_MODEL`, `VERTEX_LOCATION`, `CATALOGO_PLANTILLAS`, `SAMPLING_PERCENT`.
-
-## Supuestos por confirmar
-
-1. `ESTADO_REGLA = 0` significa inactiva (esas reglas no están en los YAML actuales); 1, 2 y vacío se generan.
-2. Si la carga del Excel a BigQuery es por append, se toma la fila más reciente por `DAT_INSERTA`.
-3. El YAML generado reemplaza el archivo completo del dominio, incluidas las reglas escritas a mano que no estén en el Excel.
