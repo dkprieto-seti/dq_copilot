@@ -1,0 +1,142 @@
+# Catálogo base de plantillas técnicas del copiloto DQ.
+#
+# Construido a partir de los tipos de regla (columna "Regla" / NOM_REGLA) del Excel
+# y de cómo están implementados hoy en Automatizacion/rules/<dominio>/<dominio>.yaml.
+#
+# Cada plantilla define:
+#   expectativa:       clave que se escribe en el YAML (mismo estilo que los archivos actuales).
+#   ignore_null:       valor de ignore_null en el YAML (se omite si no se indica).
+#   nombres_regla:     valores de NOM_REGLA que usan esta plantilla.
+#   prefijos_regla:    prefijos de NOM_REGLA que usan esta plantilla (p. ej. va-lista-).
+#   patrones:          regex sobre DES_REGLA para reconocer la plantilla cuando NOM_REGLA no es conocido.
+#   sql:               expresión para rowConditionExpectation con marcadores {campo}, {minimo}...
+#   extractor:         'lista' o 'longitud': obtiene parámetros de la descripción. Si no logra
+#                      extraerlos con seguridad, la regla pasa a Gemini.
+#
+# Se evalúan en orden. Si DES_REGLA tiene un marcador de complejidad, la regla va a Gemini
+# aunque el NOM_REGLA coincida (p. ej. va-longitud "aplica cuando el tipo de embargo es Judicial").
+
+# Alcance por TABLA_CONSOLIDACION. Cuando la vista del dominio une varias tablas
+# (p. ej. Canales = IVR + WhatsApp), las reglas de un atributo solo aplican a las
+# filas de su tabla de origen. El copiloto envuelve la regla así:
+#   NOT COALESCE(<alcance>, FALSE) OR (<regla>)
+# que equivale al estilo actual "CANAL IS NULL OR CANAL != 'LLAMADAS' OR ...".
+alcance_por_tabla_consolidacion:
+  TBL_LOG_IVR_OPERACIONES: "CANAL = 'LLAMADAS'"
+  TBL_CHAT_WHATSAPP: "CANAL = 'WHATSAPP'"
+
+marcadores_complejidad:
+  - "\\bsi (el|la|los|las|es|no|existe|tiene|corresponde|aplica)\\b"
+  - "\\bcuando\\b"
+  - "\\bsiempre que\\b"
+  - "\\ben caso\\b"
+  - "\\bexcepto\\b"
+  - "\\bsalvo\\b"
+  - "\\bentonces\\b"
+  - "\\bdependiendo\\b"
+  - "\\ba menos que\\b"
+  - "\\bsegún\\b"
+  - "\\bcorresponda\\b"
+  - "\\bpara (el|la|los|las) (mismo|misma|tipos?)\\b"
+  - "\\baplica\\b"
+  - "\\bsuma\\b"
+  - "\\btotal de\\b"
+  - "\\bmayor (que|a) la fecha\\b"
+  - "\\bmenor (que|a) la fecha\\b"
+
+plantillas:
+  NO_NULO:
+    expectativa: non_null_expectation
+    nombres_regla: [no-nulo, fecha-no-nula, diagnostico-no-nulo]
+    patrones:
+      - "no (puede|debe) (estar vac[ií]o o )?(ser|estar|venir) (nul[oa]|vac[ií][oa])"
+      - "\\b(es|campo) obligatori[oa]\\b"
+
+  DATO_NUMERICO:
+    expectativa: rowConditionExpectation
+    ignore_null: false
+    nombres_regla: [va-dato-numerico, dato-numerico, va-porc-num]
+    sql: "SAFE_CAST({campo} AS FLOAT64) IS NOT NULL OR {campo} IS NULL"
+    patrones:
+      - "debe ser n[uú]m[eé]rico"
+      - "(solo|unicamente|únicamente) (debe|deber[ií]a) contener (datos )?n[uú]m[eé]ricos"
+      - "^el dato debe ser n[uú]m[eé]rico"
+
+  NO_NUMERICO:
+    expectativa: rowConditionExpectation
+    ignore_null: false
+    nombres_regla: [no-numerico]
+    sql: "SAFE_CAST({campo} AS FLOAT64) IS NULL"
+    patrones:
+      - "no (debe|deber[ií]a) (contener|tener) datos n[uú]m[eé]ricos"
+
+  FORMATO_FECHA:
+    expectativa: rowConditionExpectation
+    ignore_null: false
+    nombres_regla: [va-formato-fecha, formato-fecha]
+    sql: "(SAFE.PARSE_DATE('%Y-%m-%d', CAST({campo} AS STRING)) IS NOT NULL) OR {campo} IS NULL"
+    patrones:
+      - "tipo de campo fecha"
+      - "formato (de tipo )?fecha"
+
+  FORMATO_EMAIL:
+    expectativa: rowConditionExpectation
+    ignore_null: false
+    nombres_regla: [formato-email]
+    sql: "REGEXP_CONTAINS({campo}, r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$') OR {campo} IS NULL"
+
+  LISTA_REFERENCIA:
+    expectativa: set_expectation
+    ignore_null: true
+    nombres_regla: [lista-referencia]
+    prefijos_regla: [va-lista-]
+    extractor: lista
+    patrones:
+      - "lista de referencia"
+      - "valores (que )?(puede|pueden|posibles)"
+      - "tomar (los )?(siguientes )?valores"
+
+  LONGITUD:
+    expectativa: rowConditionExpectation
+    ignore_null: false
+    nombres_regla: [longitud, va-longitud]
+    extractor: longitud
+    patrones:
+      - "\\blongitud\\b"
+
+  UNICO:
+    expectativa: uniqueness_expectation
+    nombres_regla: [va-unico, unico]
+    patrones:
+      - "(debe ser|es) [uú]nic[oa]"
+      - "no (puede|debe|se debe) (estar )?(duplicad|repetir)"
+
+# Reglas complejas reales del proyecto (tomadas de los YAML de Terraform). Se envían
+# a Gemini como ejemplos para que siga el estilo del equipo.
+ejemplos_gemini:
+  - descripcion: "Valida que el género no sea nulo ni vacío, excepto cuando el tipo de pago sea Ajuste o Reintegro"
+    campo: SEXO_AFILIADO
+    dimension: COMPLETENESS
+    sql_expression: "COALESCE(UPPER(TRIM(TIPO_PAGO)) IN ('AJUSTE', 'REINTEGRO'), FALSE) OR NULLIF(TRIM(SEXO_AFILIADO), '') IS NOT NULL"
+  - descripcion: "Valida que la mesada sea obligatoria para coberturas INV y SBV, excepto cuando el tipo de pago sea Ajuste"
+    campo: VAL_MESADA_ACTUALIZADA_USADA_PARA_CALCULO_DE
+    dimension: COMPLETENESS
+    sql_expression: "COALESCE(UPPER(TRIM(TIPO_PAGO)) = 'AJUSTE' OR UPPER(TRIM(NOM_TIPO_COBERTURA)) NOT IN ('INVALIDEZ', 'SOBREVIVENCIA'), FALSE) OR NULLIF(TRIM(CAST(VAL_MESADA_ACTUALIZADA_USADA_PARA_CALCULO_DE AS STRING)), '') IS NOT NULL"
+  - descripcion: "Si la cobertura de ingreso es sobrevivencia, el participante causante no debe tener porcentaje de inválidez"
+    campo: VAL_PORCENTAJE_INVALIDEZ
+    dimension: VALIDITY
+    sql_expression: "NOT (NOM_POLIZA = 'Renta Vitalicia Inmediata Sobrevivencia' AND VAL_PORCENTAJE_INVALIDEZ IS NOT NULL)"
+  - descripcion: "Si la condición del participante es Inválido, el porcentaje de invalidez no puede ser nulo"
+    campo: VAL_PORCENTAJE_INVALIDEZ
+    dimension: CONSISTENCY
+    sql_expression: "DES_CONDICION_PARTICIPANTE <> 'Inválido' OR VAL_PORCENTAJE_INVALIDEZ IS NOT NULL"
+  # Agregado por grupo resuelto con una columna precalculada de la vista (estilo actual de polizas.yaml).
+  - descripcion: "La suma de los porcentajes por póliza no debe ser menor a 100 ni mayor a 100 (existe VAL_PORCENTAJE_DERECHO_BENEFICIARIO_TOTAL)"
+    campo: VAL_PORCENTAJE_DERECHO_BENEFICIARIO_TOTAL
+    dimension: VALIDITY
+    sql_expression: "VAL_PORCENTAJE_DERECHO_BENEFICIARIO_TOTAL = 100"
+  # Agregado por grupo sin columna precalculada: sqlAssertion que devuelve los grupos que incumplen.
+  - descripcion: "La suma de los porcentajes por póliza debe ser exactamente 100"
+    campo: VAL_PORCENTAJE_DERECHO_BENEFICIARIO
+    dimension: VALIDITY
+    sql_statement: "SELECT NUM_POLIZA, SUM(SAFE_CAST(VAL_PORCENTAJE_DERECHO_BENEFICIARIO AS NUMERIC)) AS total FROM ${data()} GROUP BY NUM_POLIZA HAVING total IS NULL OR total <> 100"

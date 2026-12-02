@@ -1,0 +1,328 @@
+#
+# Reglas dominio de polizas
+# Vista: asu-data-dev.gcp_ds_asu_zona_consumo_interno_dominio_polizas_dev.VW_POLIZAS
+# Generado por DQ Copilot (ejecución 20261126T162432Z-34a94a, 2026-11-26T16:24:32+00:00). Requiere revisión humana.
+#
+samplingPercent: 100
+rowFilter:
+rules:
+  - column: NUM_POLIZA
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: VAL_PORCENTAJE_DERECHO_BENEFICIARIO
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: VAL_PORCENTAJE_DERECHO_BENEFICIARIO
+    dimension: VALIDITY
+    name: va-porc-num
+    description: El dato debe ser númerico
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: SAFE_CAST(VAL_PORCENTAJE_DERECHO_BENEFICIARIO AS FLOAT64) IS NOT NULL OR VAL_PORCENTAJE_DERECHO_BENEFICIARIO IS NULL
+  - column: NOM_POLIZA
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DES_COBERTURA
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DES_ORIGEN_PRESTACION
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DES_ORIGEN_PRESTACION
+    dimension: VALIDITY
+    name: va-lista-origen
+    description: 'Valores que puede tomar: fallecimiento, inválidez, vejez'
+    ignore_null: true
+    threshold: 1.0
+    set_expectation:
+      values:
+        - fallecimiento
+        - inválidez
+        - vejez
+  - column: DAT_FECHA_EXPIRACION_POLIZA
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DAT_FECHA_EXPIRACION_POLIZA
+    dimension: VALIDITY
+    name: va-formato-fecha
+    description: Validar tipo de campo Fecha
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: (SAFE.PARSE_DATE('%Y-%m-%d', CAST(DAT_FECHA_EXPIRACION_POLIZA AS STRING)) IS NOT NULL) OR DAT_FECHA_EXPIRACION_POLIZA IS NULL
+  - column: DAT_FECHA_CAUSACION_DERECHO
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DAT_FECHA_CAUSACION_DERECHO
+    dimension: VALIDITY
+    name: va-formato-fecha
+    description: Validar tipo de campo Fecha
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: (SAFE.PARSE_DATE('%Y-%m-%d', CAST(DAT_FECHA_CAUSACION_DERECHO AS STRING)) IS NOT NULL) OR DAT_FECHA_CAUSACION_DERECHO IS NULL
+  - column: DAT_FECHA_DICTAMEN
+    dimension: VALIDITY
+    name: va-formato-fecha
+    description: Validar tipo de campo Fecha
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: (SAFE.PARSE_DATE('%Y-%m-%d', CAST(DAT_FECHA_DICTAMEN AS STRING)) IS NOT NULL) OR DAT_FECHA_DICTAMEN IS NULL
+  - column: VAL_PORCENTAJE_INVALIDEZ
+    dimension: VALIDITY
+    name: va-porc-num
+    description: El campo debe ser númerico con dos decimales
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: SAFE_CAST(VAL_PORCENTAJE_INVALIDEZ AS FLOAT64) IS NOT NULL OR VAL_PORCENTAJE_INVALIDEZ IS NULL
+  - column: DES_ESTADO
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DES_ESTADO
+    dimension: VALIDITY
+    name: va-estado
+    description: 'Valores que puede tomar: vigente, anulada, revocada, finalizada'
+    ignore_null: true
+    threshold: 1.0
+    set_expectation:
+      values:
+        - vigente
+        - anulada
+        - revocada
+        - finalizada
+  - column: DES_SUBESTADO
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DAT_FECHA_FINALIZACION
+    dimension: VALIDITY
+    name: va-formato-fecha
+    description: Validar tipo de campo Fecha
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: (SAFE.PARSE_DATE('%Y-%m-%d', CAST(DAT_FECHA_FINALIZACION AS STRING)) IS NOT NULL) OR DAT_FECHA_FINALIZACION IS NULL
+  - column: DAT_FECHA_EXPEDICION
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DAT_FECHA_EXPEDICION
+    dimension: VALIDITY
+    name: va-formato-fecha
+    description: Validar tipo de campo Fecha
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: (SAFE.PARSE_DATE('%Y-%m-%d', CAST(DAT_FECHA_EXPEDICION AS STRING)) IS NOT NULL) OR DAT_FECHA_EXPEDICION IS NULL
+  - column: TIPO_DE_PROCESO
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: TIPO_DE_PROCESO
+    dimension: VALIDITY
+    name: va-tipo-proceso
+    description: 'Campo tipo texto que puede tomar los valores: Normal o Control de Saldo'
+    ignore_null: true
+    threshold: 1.0
+    set_expectation:
+      values:
+        - Normal
+        - Control de Saldo
+  - column: NUM_MESADAS
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: NUM_MESADAS
+    dimension: VALIDITY
+    name: va-num-mesadas
+    description: 'Valores posibles: 13 o 14'
+    ignore_null: true
+    threshold: 1.0
+    set_expectation:
+      values:
+        - '13'
+        - '14'
+  - column: VAL_IBL
+    dimension: VALIDITY
+    name: va-dato-numerico
+    description: Validar que el campo sea numérico
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: SAFE_CAST(VAL_IBL AS FLOAT64) IS NOT NULL OR VAL_IBL IS NULL
+  - column: FLG_SUSTITUCION_PENSIONAL
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: VAL_MONTO_PRIMA
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: VAL_MONTO_PRIMA
+    dimension: VALIDITY
+    name: va-dato-numerico
+    description: El campo debe ser numérico
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: SAFE_CAST(VAL_MONTO_PRIMA AS FLOAT64) IS NOT NULL OR VAL_MONTO_PRIMA IS NULL
+  - column: VAL_VALOR_MESADA
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: VAL_VALOR_MESADA
+    dimension: VALIDITY
+    name: va-dato-numerico
+    description: El campo debe ser numérico
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: SAFE_CAST(VAL_VALOR_MESADA AS FLOAT64) IS NOT NULL OR VAL_VALOR_MESADA IS NULL
+  - column: NUM_REFERENCIA_PAGO
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: NUM_REFERENCIA_PAGO
+    dimension: VALIDITY
+    name: va-dato-numerico
+    description: El campo debe ser numérico
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: SAFE_CAST(NUM_REFERENCIA_PAGO AS FLOAT64) IS NOT NULL OR NUM_REFERENCIA_PAGO IS NULL
+  - column: DES_AFP_ORIGEN
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DES_AFP_ORIGEN
+    dimension: VALIDITY
+    name: va-afp
+    description: 'Valores posibles: Protección S.A.'
+    ignore_null: true
+    threshold: 1.0
+    set_expectation:
+      values:
+        - Protección S.A.
+  - column: VAL_MESADA_ACTUAL
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: VAL_MESADA_ACTUAL
+    dimension: VALIDITY
+    name: va-dato-numerico
+    description: El campo debe ser numérico
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: SAFE_CAST(VAL_MESADA_ACTUAL AS FLOAT64) IS NOT NULL OR VAL_MESADA_ACTUAL IS NULL
+  - column: DES_TIPO_PARTICIPANTE
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DES_TIPO_PARTICIPANTE
+    dimension: VALIDITY
+    name: va-tipo-participante
+    description: 'Validar contra lista de referencia: Causante Compañera(o) permanente Hija(o) Cónyuge Madre Padre Compañera(o) Temporal Hermana(o) invalida(o)'
+    ignore_null: true
+    threshold: 1.0
+    set_expectation:
+      values:
+        - Causante
+        - Compañera(o) permanente
+        - Hija(o)
+        - Cónyuge
+        - Madre
+        - Padre
+        - Compañera(o) Temporal
+        - Hermana(o) invalida(o)
+  - column: NOM_CAUSANTE
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DAT_FECHA_FALLECIMIENTO
+    dimension: VALIDITY
+    name: va-formato-fecha
+    description: Validar tipo de campo Fecha
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: (SAFE.PARSE_DATE('%Y-%m-%d', CAST(DAT_FECHA_FALLECIMIENTO AS STRING)) IS NOT NULL) OR DAT_FECHA_FALLECIMIENTO IS NULL
+  - column: DAT_FECHA_EXPIRACION_PERSONA
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: NUM_DOCUMENTO
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: FLG_CONYUGE_COMPANERO
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: FLG_CONYUGE_COMPANERO
+    dimension: VALIDITY
+    name: va-lista-conyuge
+    description: 'Los valores que puede tomar son: Si o No'
+    ignore_null: true
+    threshold: 1.0
+    set_expectation:
+      values:
+        - Si
+        - 'No'

@@ -1,0 +1,1820 @@
+{
+  "run_id": "20261126T192040Z-74217c",
+  "dominio": "Pólizas",
+  "cod_dominio": 2,
+  "vista": "asu-data-dev.gcp_ds_asu_zona_consumo_interno_dominio_polizas_dev.VW_POLIZAS",
+  "yaml": "./salida\\pendientes/polizas/20261126T192040Z-74217c/rules/polizas/polizas.yaml",
+  "fecha_utc": "2026-11-26T19:21:51+00:00",
+  "estado": "OK",
+  "apto_para_promocion": true,
+  "metricas": {
+    "reglas_total": 65,
+    "reglas_catalogo": 43,
+    "reglas_gemini": 22,
+    "reglas_validas": 65,
+    "reglas_invalidas": 0,
+    "porcentaje_sin_ia": 66.2,
+    "segundos_ejecucion": 71.82,
+    "segundos_promedio_por_regla": 1.1
+  },
+  "reglas": [
+    {
+      "cod_atributo": 2001,
+      "atributo": "Número de la Póliza",
+      "cod_regla": "R1",
+      "nom_regla": "no-nulo",
+      "name_yaml": "no-nulo",
+      "campo_consolidacion": "NUM_POLIZA",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "El campo no puede estar vacio o ser nulo",
+      "criticidad": "Bajo",
+      "origen": "catalogo",
+      "plantilla": "NO_NULO",
+      "dimension": "COMPLETENESS",
+      "expectativa": "non_null_expectation",
+      "parametros": {},
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2028,
+      "atributo": "Numero de Documento",
+      "cod_regla": "R1",
+      "nom_regla": "no-nulo",
+      "name_yaml": "no-nulo",
+      "campo_consolidacion": "NUM_DOCUMENTO",
+      "tabla_consolidacion": "TBL_PARTICIPANTES_POLIZA",
+      "descripcion": "El campo no puede estar vacio o ser nulo",
+      "criticidad": "Alto",
+      "origen": "catalogo",
+      "plantilla": "NO_NULO",
+      "dimension": "COMPLETENESS",
+      "expectativa": "non_null_expectation",
+      "parametros": {},
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2024,
+      "atributo": "Tipo de participante",
+      "cod_regla": "R1",
+      "nom_regla": "no-nulo",
+      "name_yaml": "no-nulo",
+      "campo_consolidacion": "DES_TIPO_PARTICIPANTE",
+      "tabla_consolidacion": "TBL_PARTICIPANTES_POLIZA",
+      "descripcion": "El campo no puede estar vacio o ser nulo",
+      "criticidad": "Bajo",
+      "origen": "catalogo",
+      "plantilla": "NO_NULO",
+      "dimension": "COMPLETENESS",
+      "expectativa": "non_null_expectation",
+      "parametros": {},
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2024,
+      "atributo": "Tipo de participante",
+      "cod_regla": "R2",
+      "nom_regla": "va-tipo-participante",
+      "name_yaml": "va-tipo-participante",
+      "campo_consolidacion": "DES_TIPO_PARTICIPANTE",
+      "tabla_consolidacion": "TBL_PARTICIPANTES_POLIZA",
+      "descripcion": "Validar contra lista de referencia: Causante\nCompañera(o) permanente\nHija(o)\nCónyuge\nMadre\nPadre\nCompañera(o) Temporal\nHermana(o) invalida(o)",
+      "criticidad": "Bajo",
+      "origen": "catalogo",
+      "plantilla": "LISTA_REFERENCIA",
+      "dimension": "VALIDITY",
+      "expectativa": "set_expectation",
+      "parametros": {
+        "values": [
+          "Causante",
+          "Compañera(o) permanente",
+          "Hija(o)",
+          "Cónyuge",
+          "Madre",
+          "Padre",
+          "Compañera(o) Temporal",
+          "Hermana(o) invalida(o)"
+        ]
+      },
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2002,
+      "atributo": "Porcentaje del Participante",
+      "cod_regla": "R1",
+      "nom_regla": "va-porc-partipante",
+      "name_yaml": "va-porc-partipante",
+      "campo_consolidacion": "VAL_PORCENTAJE_DERECHO_BENEFICIARIO",
+      "tabla_consolidacion": "TBL_PARTICIPANTES_POLIZA",
+      "descripcion": "La suma de los porcentajes por póliza no sea menor a 100 ni mayor a 100",
+      "criticidad": "Alto",
+      "origen": "gemini",
+      "plantilla": null,
+      "dimension": "VALIDITY",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "VAL_PORCENTAJE_DERECHO_BENEFICIARIO_TOTAL = 100"
+      },
+      "explicacion_ia": "La regla establece que la suma de los porcentajes por póliza debe ser exactamente 100. Dado que existe la columna precalculada 'VAL_PORCENTAJE_DERECHO_BENEFICIARIO_TOTAL' que ya contiene esta suma por póliza, se utiliza una ROW_CONDITION para verificar que su valor sea igual a 100. Si el valor es NULL, la comparación 'NULL = 100' resultará en NULL, que se evalúa como FALSE, indicando incumplimiento, lo cual es correcto para esta regla.",
+      "confianza_ia": 1.0,
+      "casos_prueba_ia": {
+        "positivos": [
+          "VAL_PORCENTAJE_DERECHO_BENEFICIARIO_TOTAL = 100"
+        ],
+        "negativos": [
+          "VAL_PORCENTAJE_DERECHO_BENEFICIARIO_TOTAL = 99",
+          "VAL_PORCENTAJE_DERECHO_BENEFICIARIO_TOTAL = 101",
+          "VAL_PORCENTAJE_DERECHO_BENEFICIARIO_TOTAL IS NULL"
+        ]
+      },
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2002,
+      "atributo": "Porcentaje del Participante",
+      "cod_regla": "R2",
+      "nom_regla": "no-nulo",
+      "name_yaml": "no-nulo",
+      "campo_consolidacion": "VAL_PORCENTAJE_DERECHO_BENEFICIARIO",
+      "tabla_consolidacion": "TBL_PARTICIPANTES_POLIZA",
+      "descripcion": "El campo no puede estar vacio o ser nulo",
+      "criticidad": "Alto",
+      "origen": "catalogo",
+      "plantilla": "NO_NULO",
+      "dimension": "COMPLETENESS",
+      "expectativa": "non_null_expectation",
+      "parametros": {},
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2002,
+      "atributo": "Porcentaje del Participante",
+      "cod_regla": "R3",
+      "nom_regla": "va-porc-num",
+      "name_yaml": "va-porc-num",
+      "campo_consolidacion": "VAL_PORCENTAJE_DERECHO_BENEFICIARIO",
+      "tabla_consolidacion": "TBL_PARTICIPANTES_POLIZA",
+      "descripcion": "El dato debe ser númerico",
+      "criticidad": "Alto",
+      "origen": "catalogo",
+      "plantilla": "DATO_NUMERICO",
+      "dimension": "VALIDITY",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "SAFE_CAST(VAL_PORCENTAJE_DERECHO_BENEFICIARIO AS FLOAT64) IS NOT NULL OR VAL_PORCENTAJE_DERECHO_BENEFICIARIO IS NULL"
+      },
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2029,
+      "atributo": "Cónyuge o Compañera(o) Temporal",
+      "cod_regla": "R1",
+      "nom_regla": "no-nulo",
+      "name_yaml": "no-nulo",
+      "campo_consolidacion": "FLG_CONYUGE_COMPANERO",
+      "tabla_consolidacion": "TBL_PARTICIPANTES_POLIZA",
+      "descripcion": "El campo no puede estar vacio o ser nulo",
+      "criticidad": "Alto",
+      "origen": "catalogo",
+      "plantilla": "NO_NULO",
+      "dimension": "COMPLETENESS",
+      "expectativa": "non_null_expectation",
+      "parametros": {},
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2029,
+      "atributo": "Cónyuge o Compañera(o) Temporal",
+      "cod_regla": "R2",
+      "nom_regla": "va-lista-conyuge",
+      "name_yaml": "va-lista-conyuge",
+      "campo_consolidacion": "FLG_CONYUGE_COMPANERO",
+      "tabla_consolidacion": "TBL_PARTICIPANTES_POLIZA",
+      "descripcion": "Los valores que puede tomar son: Si o No",
+      "criticidad": "Alto",
+      "origen": "catalogo",
+      "plantilla": "LISTA_REFERENCIA",
+      "dimension": "VALIDITY",
+      "expectativa": "set_expectation",
+      "parametros": {
+        "values": [
+          "Si",
+          "No"
+        ]
+      },
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2029,
+      "atributo": "Cónyuge o Compañera(o) Temporal",
+      "cod_regla": "R3",
+      "nom_regla": "va-conyuge",
+      "name_yaml": "va-conyuge",
+      "campo_consolidacion": "FLG_CONYUGE_COMPANERO",
+      "tabla_consolidacion": "TBL_PARTICIPANTES_POLIZA",
+      "descripcion": "El valor debe ser Si, solo si el tipo de participante es Compañera(o) Temporal o Cónyuge, de lo contrario debe estar en No.",
+      "criticidad": "Alto",
+      "origen": "gemini",
+      "plantilla": null,
+      "dimension": "VALIDITY",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "(UPPER(TRIM(DES_TIPO_PARTICIPANTE)) IN ('COMPAÑERA(O) TEMPORAL', 'CÓNYUGE') AND UPPER(TRIM(FLG_CONYUGE_COMPANERO)) = 'SI') OR (NOT (UPPER(TRIM(DES_TIPO_PARTICIPANTE)) IN ('COMPAÑERA(O) TEMPORAL', 'CÓNYUGE')) AND UPPER(TRIM(FLG_CONYUGE_COMPANERO)) = 'NO')"
+      },
+      "explicacion_ia": "La regla establece que el campo 'Cónyuge o Compañera(o) Temporal' (FLG_CONYUGE_COMPANERO) debe ser 'Si' si el 'Tipo de participante' (DES_TIPO_PARTICIPANTE) es 'Compañera(o) Temporal' o 'Cónyuge'. En cualquier otro caso, FLG_CONYUGE_COMPANERO debe ser 'No'. La expresión booleana implementa esta lógica condicional: (condición_tipo_participante AND FLG_CONYUGE_COMPANERO = 'SI') OR (NOT condición_tipo_participante AND FLG_CONYUGE_COMPANERO = 'NO'). Se utilizan UPPER(TRIM()) para comparaciones robustas de texto. La regla implica que FLG_CONYUGE_COMPANERO no debe ser NULL, ya que debe tomar uno de los dos valores ('Si' o 'No').",
+      "confianza_ia": 1,
+      "casos_prueba_ia": {
+        "positivos": [
+          "DES_TIPO_PARTICIPANTE = 'Cónyuge', FLG_CONYUGE_COMPANERO = 'Si'",
+          "DES_TIPO_PARTICIPANTE = 'Compañera(o) Temporal', FLG_CONYUGE_COMPANERO = 'Si'",
+          "DES_TIPO_PARTICIPANTE = 'Hija(o)', FLG_CONYUGE_COMPANERO = 'No'",
+          "DES_TIPO_PARTICIPANTE = NULL, FLG_CONYUGE_COMPANERO = 'No'"
+        ],
+        "negativos": [
+          "DES_TIPO_PARTICIPANTE = 'Cónyuge', FLG_CONYUGE_COMPANERO = 'No'",
+          "DES_TIPO_PARTICIPANTE = 'Hija(o)', FLG_CONYUGE_COMPANERO = 'Si'",
+          "DES_TIPO_PARTICIPANTE = 'Cónyuge', FLG_CONYUGE_COMPANERO = NULL",
+          "DES_TIPO_PARTICIPANTE = 'Hija(o)', FLG_CONYUGE_COMPANERO = NULL"
+        ]
+      },
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2025,
+      "atributo": "Nombre de Cuenta ",
+      "cod_regla": "R1",
+      "nom_regla": "no-nulo",
+      "name_yaml": "no-nulo",
+      "campo_consolidacion": "NOM_CAUSANTE",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "El campo no puede estar vacio o ser nulo",
+      "criticidad": "Alto",
+      "origen": "catalogo",
+      "plantilla": "NO_NULO",
+      "dimension": "COMPLETENESS",
+      "expectativa": "non_null_expectation",
+      "parametros": {},
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2025,
+      "atributo": "Nombre de Cuenta ",
+      "cod_regla": "R2",
+      "nom_regla": "va-nombre-cuenta",
+      "name_yaml": "va-nombre-cuenta",
+      "campo_consolidacion": "NOM_CAUSANTE",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "Validar que el nombre de la cuenta sea igual al participante de tipo Causante",
+      "criticidad": "Alto",
+      "origen": "gemini",
+      "plantilla": null,
+      "dimension": "VALIDITY",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "NOT (UPPER(TRIM(DES_TIPO_PARTICIPANTE)) = 'CAUSANTE') OR (UPPER(TRIM(NOM_CAUSANTE)) IS NOT DISTINCT FROM UPPER(TRIM(NOM_PARTICIPANTES)))"
+      },
+      "explicacion_ia": "La regla valida que, si el tipo de participante (DES_TIPO_PARTICIPANTE) es 'Causante', entonces el nombre de la cuenta (NOM_CAUSANTE) debe ser igual al nombre del participante (NOM_PARTICIPANTES). Se utiliza IS NOT DISTINCT FROM para manejar correctamente los valores NULL en la comparación, considerándolos iguales si ambos son NULL. Las comparaciones de texto se realizan en mayúsculas y sin espacios iniciales/finales.",
+      "confianza_ia": 0.9,
+      "casos_prueba_ia": {
+        "positivos": [
+          "DES_TIPO_PARTICIPANTE = 'Causante', NOM_CAUSANTE = 'JOHN DOE', NOM_PARTICIPANTES = 'John Doe'",
+          "DES_TIPO_PARTICIPANTE = 'Causante', NOM_CAUSANTE = NULL, NOM_PARTICIPANTES = NULL",
+          "DES_TIPO_PARTICIPANTE = 'Hija(o)', NOM_CAUSANTE = 'JOHN DOE', NOM_PARTICIPANTES = 'JANE DOE'",
+          "DES_TIPO_PARTICIPANTE = NULL, NOM_CAUSANTE = 'JOHN DOE', NOM_PARTICIPANTES = 'JANE DOE'"
+        ],
+        "negativos": [
+          "DES_TIPO_PARTICIPANTE = 'Causante', NOM_CAUSANTE = 'JOHN DOE', NOM_PARTICIPANTES = 'JANE DOE'",
+          "DES_TIPO_PARTICIPANTE = 'Causante', NOM_CAUSANTE = 'JOHN DOE', NOM_PARTICIPANTES = NULL",
+          "DES_TIPO_PARTICIPANTE = 'Causante', NOM_CAUSANTE = NULL, NOM_PARTICIPANTES = 'JOHN DOE'"
+        ]
+      },
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2003,
+      "atributo": "Cobertura de Ingreso",
+      "cod_regla": "R1",
+      "nom_regla": "no-nulo",
+      "name_yaml": "no-nulo",
+      "campo_consolidacion": "NOM_POLIZA",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "El campo no puede estar vacio o ser nulo",
+      "criticidad": "Bajo",
+      "origen": "catalogo",
+      "plantilla": "NO_NULO",
+      "dimension": "COMPLETENESS",
+      "expectativa": "non_null_expectation",
+      "parametros": {},
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2003,
+      "atributo": "Cobertura de Ingreso",
+      "cod_regla": "R2",
+      "nom_regla": "va-cobertura-ingreso",
+      "name_yaml": "va-cobertura-ingreso",
+      "campo_consolidacion": "NOM_POLIZA",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "Renta Vitalicia Inmediata Sobrevivencia\nRenta Vitalicia Inmediata Invalidez\nRenta Vitalicia Inmediata Vejez",
+      "criticidad": "Bajo",
+      "origen": "gemini",
+      "plantilla": null,
+      "dimension": "VALIDITY",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "NOM_POLIZA IN ('Renta Vitalicia Inmediata Sobrevivencia', 'Renta Vitalicia Inmediata Invalidez', 'Renta Vitalicia Inmediata Vejez') OR NOM_POLIZA IS NULL"
+      },
+      "explicacion_ia": "La columna 'NOM_POLIZA' (Cobertura de Ingreso) debe contener uno de los valores predefinidos ('Renta Vitalicia Inmediata Sobrevivencia', 'Renta Vitalicia Inmediata Invalidez', 'Renta Vitalicia Inmediata Vejez') o ser nula, según la convención de reglas de VALIDEZ que aceptan NULLs.",
+      "confianza_ia": 1.0,
+      "casos_prueba_ia": {
+        "positivos": [
+          "NOM_POLIZA = 'Renta Vitalicia Inmediata Sobrevivencia'",
+          "NOM_POLIZA = 'Renta Vitalicia Inmediata Invalidez'",
+          "NOM_POLIZA = 'Renta Vitalicia Inmediata Vejez'",
+          "NOM_POLIZA IS NULL"
+        ],
+        "negativos": [
+          "NOM_POLIZA = 'Otro Tipo de Cobertura'",
+          "NOM_POLIZA = 'Renta Vitalicia Inmediata'",
+          "NOM_POLIZA = ''"
+        ]
+      },
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2004,
+      "atributo": "Cobertura actual",
+      "cod_regla": "R1",
+      "nom_regla": "no-nulo",
+      "name_yaml": "no-nulo",
+      "campo_consolidacion": "DES_COBERTURA",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "El campo no puede estar vacio o ser nulo",
+      "criticidad": "Bajo",
+      "origen": "catalogo",
+      "plantilla": "NO_NULO",
+      "dimension": "COMPLETENESS",
+      "expectativa": "non_null_expectation",
+      "parametros": {},
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2004,
+      "atributo": "Cobertura actual",
+      "cod_regla": "R2",
+      "nom_regla": "va-cobertura-actual",
+      "name_yaml": "va-cobertura-actual",
+      "campo_consolidacion": "DES_COBERTURA",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "Renta Vitalicia Inmediata Sobrevivencia\nRenta Vitalicia Inmediata Invalidez\nRenta Vitalicia Inmediata Vejez",
+      "criticidad": "Bajo",
+      "origen": "gemini",
+      "plantilla": null,
+      "dimension": "VALIDITY",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "UPPER(TRIM(DES_COBERTURA)) IN ('RENTA VITALICIA INMEDIATA SOBREVIVENCIA', 'RENTA VITALICIA INMEDIATA INVALIDEZ', 'RENTA VITALICIA INMEDIATA VEJEZ') OR DES_COBERTURA IS NULL"
+      },
+      "explicacion_ia": "Valida que el valor de la columna DES_COBERTURA sea uno de los valores permitidos ('Renta Vitalicia Inmediata Sobrevivencia', 'Renta Vitalicia Inmediata Invalidez', 'Renta Vitalicia Inmediata Vejez') o que sea NULL, ya que es una regla de VALIDEZ.",
+      "confianza_ia": 1.0,
+      "casos_prueba_ia": {
+        "positivos": [
+          "DES_COBERTURA = 'Renta Vitalicia Inmediata Sobrevivencia'",
+          "DES_COBERTURA = 'Renta Vitalicia Inmediata Invalidez'",
+          "DES_COBERTURA = NULL"
+        ],
+        "negativos": [
+          "DES_COBERTURA = 'Renta Vitalicia Inmediata'",
+          "DES_COBERTURA = 'Otra Cobertura'"
+        ]
+      },
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2005,
+      "atributo": "Origen de la prestación",
+      "cod_regla": "R1",
+      "nom_regla": "no-nulo",
+      "name_yaml": "no-nulo",
+      "campo_consolidacion": "DES_ORIGEN_PRESTACION",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "El campo no puede estar vacio o ser nulo",
+      "criticidad": "Bajo",
+      "origen": "catalogo",
+      "plantilla": "NO_NULO",
+      "dimension": "COMPLETENESS",
+      "expectativa": "non_null_expectation",
+      "parametros": {},
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2005,
+      "atributo": "Origen de la prestación",
+      "cod_regla": "R2",
+      "nom_regla": "va-lista-origen",
+      "name_yaml": "va-lista-origen",
+      "campo_consolidacion": "DES_ORIGEN_PRESTACION",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "Valores que puede tomar: fallecimiento, inválidez, vejez",
+      "criticidad": "Bajo",
+      "origen": "catalogo",
+      "plantilla": "LISTA_REFERENCIA",
+      "dimension": "VALIDITY",
+      "expectativa": "set_expectation",
+      "parametros": {
+        "values": [
+          "Fallecimiento",
+          "Invalidez",
+          "Vejez"
+        ]
+      },
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": [
+        "Valores ajustados a como están en los datos: fallecimiento -> Fallecimiento, inválidez -> Invalidez, vejez -> Vejez"
+      ]
+    },
+    {
+      "cod_atributo": 2005,
+      "atributo": "Origen de la prestación",
+      "cod_regla": "R3",
+      "nom_regla": "va-origen",
+      "name_yaml": "va-origen",
+      "campo_consolidacion": "DES_ORIGEN_PRESTACION",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "Si la cobertura de ingreso es inválidez o vejez, el origen no puede ser fallecimiento.",
+      "criticidad": "Bajo",
+      "origen": "gemini",
+      "plantilla": null,
+      "dimension": "VALIDITY",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "NOT (UPPER(TRIM(NOM_POLIZA)) IN ('INVALIDEZ', 'VEJEZ')) OR (UPPER(TRIM(DES_ORIGEN_PRESTACION)) <> 'FALLECIMIENTO' OR DES_ORIGEN_PRESTACION IS NULL)"
+      },
+      "explicacion_ia": "La regla establece que si la 'Cobertura de Ingreso' (NOM_POLIZA) es 'Invalidez' o 'Vejez', entonces el 'Origen de la prestación' (DES_ORIGEN_PRESTACION) no puede ser 'Fallecimiento'. Se aplica la convención de VALIDEZ, aceptando valores NULL en DES_ORIGEN_PRESTACION. La expresión booleana se construye como (NOT A) OR B, donde A es la condición sobre NOM_POLIZA y B es la condición sobre DES_ORIGEN_PRESTACION (incluyendo la aceptación de NULLs).",
+      "confianza_ia": 1.0,
+      "casos_prueba_ia": {
+        "positivos": [
+          "{ \"NOM_POLIZA\": \"Renta Vitalicia Inmediata Sobrevivencia\", \"DES_ORIGEN_PRESTACION\": \"Fallecimiento\" }",
+          "{ \"NOM_POLIZA\": \"Invalidez\", \"DES_ORIGEN_PRESTACION\": \"Invalidez\" }",
+          "{ \"NOM_POLIZA\": \"Vejez\", \"DES_ORIGEN_PRESTACION\": \"Vejez\" }",
+          "{ \"NOM_POLIZA\": \"Invalidez\", \"DES_ORIGEN_PRESTACION\": null }",
+          "{ \"NOM_POLIZA\": null, \"DES_ORIGEN_PRESTACION\": \"Fallecimiento\" }"
+        ],
+        "negativos": [
+          "{ \"NOM_POLIZA\": \"Invalidez\", \"DES_ORIGEN_PRESTACION\": \"Fallecimiento\" }",
+          "{ \"NOM_POLIZA\": \"Vejez\", \"DES_ORIGEN_PRESTACION\": \"Fallecimiento\" }"
+        ]
+      },
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2009,
+      "atributo": "Porcentaje de invalidez",
+      "cod_regla": "R1",
+      "nom_regla": "no-nulo",
+      "name_yaml": "no-nulo",
+      "campo_consolidacion": "VAL_PORCENTAJE_INVALIDEZ",
+      "tabla_consolidacion": "TBL_PARTICIPANTES_POLIZA",
+      "descripcion": "El campo no puede estar vacio o ser nulo, solo aplica para participantes inválidos",
+      "criticidad": "Bajo",
+      "origen": "gemini",
+      "plantilla": null,
+      "dimension": "COMPLETENESS",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "UPPER(TRIM(DES_CONDICION_PARTICIPANTE)) IS DISTINCT FROM 'INVÁLIDO' OR VAL_PORCENTAJE_INVALIDEZ IS NOT NULL"
+      },
+      "explicacion_ia": "La regla establece que el campo 'Porcentaje de invalidez' (VAL_PORCENTAJE_INVALIDEZ) no puede ser nulo o vacío, pero esta obligatoriedad solo aplica cuando el participante es 'Inválido'. La expresión se construye como una implicación lógica (NOT A) OR B, donde A es la condición de que el participante sea 'Inválido' y B es la condición de que el porcentaje de invalidez no sea nulo. Se utiliza UPPER(TRIM()) para una comparación de texto robusta y IS DISTINCT FROM para manejar correctamente los valores NULL en la condición, asegurando que si DES_CONDICION_PARTICIPANTE es NULL, la regla no se aplique y la fila cumpla.",
+      "confianza_ia": 1.0,
+      "casos_prueba_ia": {
+        "positivos": [
+          "DES_CONDICION_PARTICIPANTE = 'Inválido', VAL_PORCENTAJE_INVALIDEZ = 75.0",
+          "DES_CONDICION_PARTICIPANTE = 'Activo', VAL_PORCENTAJE_INVALIDEZ = NULL",
+          "DES_CONDICION_PARTICIPANTE = NULL, VAL_PORCENTAJE_INVALIDEZ = NULL"
+        ],
+        "negativos": [
+          "DES_CONDICION_PARTICIPANTE = 'Inválido', VAL_PORCENTAJE_INVALIDEZ = NULL"
+        ]
+      },
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2009,
+      "atributo": "Porcentaje de invalidez",
+      "cod_regla": "R2",
+      "nom_regla": "va-porc-num",
+      "name_yaml": "va-porc-num",
+      "campo_consolidacion": "VAL_PORCENTAJE_INVALIDEZ",
+      "tabla_consolidacion": "TBL_PARTICIPANTES_POLIZA",
+      "descripcion": "El campo debe ser númerico con dos decimales",
+      "criticidad": "Bajo",
+      "origen": "catalogo",
+      "plantilla": "DATO_NUMERICO",
+      "dimension": "VALIDITY",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "SAFE_CAST(VAL_PORCENTAJE_INVALIDEZ AS FLOAT64) IS NOT NULL OR VAL_PORCENTAJE_INVALIDEZ IS NULL"
+      },
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2009,
+      "atributo": "Porcentaje de invalidez",
+      "cod_regla": "R3",
+      "nom_regla": "va-porc-invalidez",
+      "name_yaml": "va-porc-invalidez",
+      "campo_consolidacion": "VAL_PORCENTAJE_INVALIDEZ",
+      "tabla_consolidacion": "TBL_PARTICIPANTES_POLIZA",
+      "descripcion": "Si la cobertura de ingreso es sobrevivencia, en el participante causante no debe existir porcentaje de inválidez.",
+      "criticidad": "Bajo",
+      "origen": "gemini",
+      "plantilla": null,
+      "dimension": "VALIDITY",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "NOT (NOM_POLIZA = 'Renta Vitalicia Inmediata Sobrevivencia' AND DES_TIPO_PARTICIPANTE = 'Causante') OR (VAL_PORCENTAJE_INVALIDEZ IS NULL)"
+      },
+      "explicacion_ia": "La regla establece que si la cobertura de ingreso (NOM_POLIZA) es 'Renta Vitalicia Inmediata Sobrevivencia' Y el tipo de participante (DES_TIPO_PARTICIPANTE) es 'Causante', entonces el porcentaje de invalidez (VAL_PORCENTAJE_INVALIDEZ) no debe existir (debe ser NULL). La expresión booleana se construye como (NOT A) OR B, donde A es la condición compuesta y B es la condición de que el porcentaje de invalidez sea NULL.",
+      "confianza_ia": 1.0,
+      "casos_prueba_ia": {
+        "positivos": [
+          "{ \"NOM_POLIZA\": \"Renta Vitalicia Inmediata Vejez\", \"DES_TIPO_PARTICIPANTE\": \"Causante\", \"VAL_PORCENTAJE_INVALIDEZ\": 10.0 }",
+          "{ \"NOM_POLIZA\": \"Renta Vitalicia Inmediata Sobrevivencia\", \"DES_TIPO_PARTICIPANTE\": \"Hija(o)\", \"VAL_PORCENTAJE_INVALIDEZ\": 10.0 }",
+          "{ \"NOM_POLIZA\": \"Renta Vitalicia Inmediata Sobrevivencia\", \"DES_TIPO_PARTICIPANTE\": \"Causante\", \"VAL_PORCENTAJE_INVALIDEZ\": null }",
+          "{ \"NOM_POLIZA\": null, \"DES_TIPO_PARTICIPANTE\": \"Causante\", \"VAL_PORCENTAJE_INVALIDEZ\": 10.0 }",
+          "{ \"NOM_POLIZA\": \"Renta Vitalicia Inmediata Sobrevivencia\", \"DES_TIPO_PARTICIPANTE\": null, \"VAL_PORCENTAJE_INVALIDEZ\": 10.0 }"
+        ],
+        "negativos": [
+          "{ \"NOM_POLIZA\": \"Renta Vitalicia Inmediata Sobrevivencia\", \"DES_TIPO_PARTICIPANTE\": \"Causante\", \"VAL_PORCENTAJE_INVALIDEZ\": 10.0 }",
+          "{ \"NOM_POLIZA\": \"Renta Vitalicia Inmediata Sobrevivencia\", \"DES_TIPO_PARTICIPANTE\": \"Causante\", \"VAL_PORCENTAJE_INVALIDEZ\": 0.0 }"
+        ]
+      },
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2010,
+      "atributo": "Estado de la póliza",
+      "cod_regla": "R1",
+      "nom_regla": "no-nulo",
+      "name_yaml": "no-nulo",
+      "campo_consolidacion": "DES_ESTADO",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "El campo no puede estar vacio o ser nulo",
+      "criticidad": "Bajo",
+      "origen": "catalogo",
+      "plantilla": "NO_NULO",
+      "dimension": "COMPLETENESS",
+      "expectativa": "non_null_expectation",
+      "parametros": {},
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2010,
+      "atributo": "Estado de la póliza",
+      "cod_regla": "R2",
+      "nom_regla": "va-estado",
+      "name_yaml": "va-estado",
+      "campo_consolidacion": "DES_ESTADO",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "Valores que puede tomar: vigente, anulada, revocada, finalizada",
+      "criticidad": "Bajo",
+      "origen": "catalogo",
+      "plantilla": "LISTA_REFERENCIA",
+      "dimension": "VALIDITY",
+      "expectativa": "set_expectation",
+      "parametros": {
+        "values": [
+          "Vigente",
+          "Anulada",
+          "Revocada",
+          "Finalizada"
+        ]
+      },
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": [
+        "Valores ajustados a como están en los datos: vigente -> Vigente, anulada -> Anulada, revocada -> Revocada, finalizada -> Finalizada"
+      ]
+    },
+    {
+      "cod_atributo": 2011,
+      "atributo": "Subestado de la póliza",
+      "cod_regla": "R1",
+      "nom_regla": "no-nulo",
+      "name_yaml": "no-nulo",
+      "campo_consolidacion": "DES_SUBESTADO",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "El campo no puede estar vacio o ser nulo",
+      "criticidad": "Alto",
+      "origen": "catalogo",
+      "plantilla": "NO_NULO",
+      "dimension": "COMPLETENESS",
+      "expectativa": "non_null_expectation",
+      "parametros": {},
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2011,
+      "atributo": "Subestado de la póliza",
+      "cod_regla": "R2",
+      "nom_regla": "va-subestado",
+      "name_yaml": "va-subestado",
+      "campo_consolidacion": "DES_SUBESTADO",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "Valores que puede tomar: Inscrita OBP\nNo Inscrita OBP Permanente\nEntregado Inscripción OBP\nPendiente Inscripción OBP\nReenviado OBP\nNo Aplica\nAutorizada\nEn Verificación OBP\nRechazado OBP",
+      "criticidad": "Alto",
+      "origen": "gemini",
+      "plantilla": null,
+      "dimension": "VALIDITY",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "UPPER(TRIM(DES_SUBESTADO)) IN ('INSCRITA OBP', 'NO INSCRITA OBP PERMANENTE', 'ENTREGADO INSCRIPCIÓN OBP', 'PENDIENTE INSCRIPCIÓN OBP', 'REENVIADO OBP', 'NO APLICA', 'AUTORIZADA', 'EN VERIFICACIÓN OBP', 'RECHAZADO OBP') OR DES_SUBESTADO IS NULL"
+      },
+      "explicacion_ia": "La columna DES_SUBESTADO debe contener uno de los valores permitidos ('Inscrita OBP', 'No Inscrita OBP Permanente', 'Entregado Inscripción OBP', 'Pendiente Inscripción OBP', 'Reenviado OBP', 'No Aplica', 'Autorizada', 'En Verificación OBP', 'Rechazado OBP') o ser NULL, ya que es una regla de validez.",
+      "confianza_ia": 1.0,
+      "casos_prueba_ia": {
+        "positivos": [
+          "{ \"DES_SUBESTADO\": \"Inscrita OBP\" }",
+          "{ \"DES_SUBESTADO\": \"No Aplica\" }",
+          "{ \"DES_SUBESTADO\": null }"
+        ],
+        "negativos": [
+          "{ \"DES_SUBESTADO\": \"Valor Invalido\" }",
+          "{ \"DES_SUBESTADO\": \"\" }"
+        ]
+      },
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2015,
+      "atributo": "Tipo de proceso",
+      "cod_regla": "R1",
+      "nom_regla": "no-nulo",
+      "name_yaml": "no-nulo",
+      "campo_consolidacion": "TIPO_DE_PROCESO",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "El campo no puede estar vacio o ser nulo",
+      "criticidad": "Bajo",
+      "origen": "catalogo",
+      "plantilla": "NO_NULO",
+      "dimension": "COMPLETENESS",
+      "expectativa": "non_null_expectation",
+      "parametros": {},
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2015,
+      "atributo": "Tipo de proceso",
+      "cod_regla": "R2",
+      "nom_regla": "va-tipo-proceso",
+      "name_yaml": "va-tipo-proceso",
+      "campo_consolidacion": "TIPO_DE_PROCESO",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "Campo tipo texto que puede tomar los valores: Normal o Control de Saldo",
+      "criticidad": "Bajo",
+      "origen": "catalogo",
+      "plantilla": "LISTA_REFERENCIA",
+      "dimension": "VALIDITY",
+      "expectativa": "set_expectation",
+      "parametros": {
+        "values": [
+          "Normal",
+          "Control de Saldo"
+        ]
+      },
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2015,
+      "atributo": "Tipo de proceso",
+      "cod_regla": "R3",
+      "nom_regla": "va-fecha-proceso",
+      "name_yaml": "va-fecha-proceso",
+      "campo_consolidacion": "TIPO_DE_PROCESO",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "Si es una póliza normal, la fecha de causación debe ser superior o igual al 1 de enero de 2023",
+      "criticidad": "Bajo",
+      "origen": "gemini",
+      "plantilla": null,
+      "dimension": "VALIDITY",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "NOT (UPPER(TRIM(TIPO_DE_PROCESO)) = 'NORMAL') OR (DAT_FECHA_CAUSACION_DERECHO IS NOT NULL AND DAT_FECHA_CAUSACION_DERECHO >= '2023-01-01')"
+      },
+      "explicacion_ia": "La regla establece que si el tipo de proceso es 'Normal', la fecha de causación del derecho (DAT_FECHA_CAUSACION_DERECHO) debe ser igual o posterior al 1 de enero de 2023. Se incluye la verificación de no nulidad de la fecha para asegurar que la condición se cumpla, ya que la regla implica obligatoriedad de la fecha bajo esta condición.",
+      "confianza_ia": 1.0,
+      "casos_prueba_ia": {
+        "positivos": [
+          "{ \"TIPO_DE_PROCESO\": \"Normal\", \"DAT_FECHA_CAUSACION_DERECHO\": \"2023-01-01\" }",
+          "{ \"TIPO_DE_PROCESO\": \"Normal\", \"DAT_FECHA_CAUSACION_DERECHO\": \"2023-03-15\" }",
+          "{ \"TIPO_DE_PROCESO\": \"Control de Saldo\", \"DAT_FECHA_CAUSACION_DERECHO\": \"2022-01-01\" }",
+          "{ \"TIPO_DE_PROCESO\": \"Control de Saldo\", \"DAT_FECHA_CAUSACION_DERECHO\": null }"
+        ],
+        "negativos": [
+          "{ \"TIPO_DE_PROCESO\": \"Normal\", \"DAT_FECHA_CAUSACION_DERECHO\": \"2022-12-31\" }",
+          "{ \"TIPO_DE_PROCESO\": \"Normal\", \"DAT_FECHA_CAUSACION_DERECHO\": null }"
+        ]
+      },
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2014,
+      "atributo": "Fecha de expedición",
+      "cod_regla": "R1",
+      "nom_regla": "no-nulo",
+      "name_yaml": "no-nulo",
+      "campo_consolidacion": "DAT_FECHA_EXPEDICION",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "El campo no puede estar vacio o ser nulo",
+      "criticidad": "Bajo",
+      "origen": "catalogo",
+      "plantilla": "NO_NULO",
+      "dimension": "COMPLETENESS",
+      "expectativa": "non_null_expectation",
+      "parametros": {},
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2014,
+      "atributo": "Fecha de expedición",
+      "cod_regla": "R2",
+      "nom_regla": "va-formato-fecha",
+      "name_yaml": "va-formato-fecha",
+      "campo_consolidacion": "DAT_FECHA_EXPEDICION",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "Validar tipo de campo Fecha",
+      "criticidad": "Bajo",
+      "origen": "catalogo",
+      "plantilla": "FORMATO_FECHA",
+      "dimension": "VALIDITY",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "(SAFE.PARSE_DATE('%Y-%m-%d', CAST(DAT_FECHA_EXPEDICION AS STRING)) IS NOT NULL) OR DAT_FECHA_EXPEDICION IS NULL"
+      },
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2006,
+      "atributo": "Fecha de expiración de la póliza",
+      "cod_regla": "R1",
+      "nom_regla": "no-nulo",
+      "name_yaml": "no-nulo",
+      "campo_consolidacion": "DAT_FECHA_EXPIRACION_POLIZA",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "El campo no puede estar vacio o ser nulo",
+      "criticidad": "Alto",
+      "origen": "catalogo",
+      "plantilla": "NO_NULO",
+      "dimension": "COMPLETENESS",
+      "expectativa": "non_null_expectation",
+      "parametros": {},
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2006,
+      "atributo": "Fecha de expiración de la póliza",
+      "cod_regla": "R2",
+      "nom_regla": "va-formato-fecha",
+      "name_yaml": "va-formato-fecha",
+      "campo_consolidacion": "DAT_FECHA_EXPIRACION_POLIZA",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "Validar tipo de campo Fecha",
+      "criticidad": "Alto",
+      "origen": "catalogo",
+      "plantilla": "FORMATO_FECHA",
+      "dimension": "VALIDITY",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "(SAFE.PARSE_DATE('%Y-%m-%d', CAST(DAT_FECHA_EXPIRACION_POLIZA AS STRING)) IS NOT NULL) OR DAT_FECHA_EXPIRACION_POLIZA IS NULL"
+      },
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2006,
+      "atributo": "Fecha de expiración de la póliza",
+      "cod_regla": "R3",
+      "nom_regla": "va-fecha-expiracion",
+      "name_yaml": "va-fecha-expiracion",
+      "campo_consolidacion": "DAT_FECHA_EXPIRACION_POLIZA",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "Validar que la fecha de expiración de la póliza sea igual a la fecha de expiración del participante activo más vitalicio",
+      "criticidad": "Alto",
+      "origen": "gemini",
+      "plantilla": null,
+      "dimension": "VALIDITY",
+      "expectativa": "sqlAssertion",
+      "parametros": {
+        "sqlStatement": "SELECT NUM_POLIZA FROM ${data()} GROUP BY NUM_POLIZA HAVING NOT (CAST(ANY_VALUE(DAT_FECHA_EXPIRACION_POLIZA) AS DATE) = MAX(DAT_FECHA_EXPIRACION_PERSONA))"
+      },
+      "explicacion_ia": "La regla requiere que la fecha de expiración de la póliza (DAT_FECHA_EXPIRACION_POLIZA) sea igual a la fecha de expiración más tardía de todos los participantes asociados a esa póliza (MAX(DAT_FECHA_EXPIRACION_PERSONA)). Esto implica una agregación por NUM_POLIZA para encontrar el máximo entre los participantes. La expresión `NOT (CAST(ANY_VALUE(DAT_FECHA_EXPIRACION_POLIZA) AS DATE) = MAX(DAT_FECHA_EXPIRACION_PERSONA))` identifica las pólizas donde estas fechas no coinciden, incluyendo los casos donde alguna de las fechas es nula (ya que `NULL = X` es NULL, y `NOT NULL` es TRUE, indicando incumplimiento). Se realiza un `CAST` de `DAT_FECHA_EXPIRACION_POLIZA` a `DATE` para asegurar la compatibilidad de tipos con `DAT_FECHA_EXPIRACION_PERSONA`.",
+      "confianza_ia": 1,
+      "casos_prueba_ia": {
+        "positivos": [
+          "{\"NUM_POLIZA\": \"POL001\", \"DAT_FECHA_EXPIRACION_POLIZA\": \"2023-12-31 00:00:00\", \"DAT_FECHA_EXPIRACION_PERSONA\": \"2023-12-31\"}",
+          "{\"NUM_POLIZA\": \"POL001\", \"DAT_FECHA_EXPIRACION_POLIZA\": \"2023-12-31 00:00:00\", \"DAT_FECHA_EXPIRACION_PERSONA\": \"2023-12-30\"}"
+        ],
+        "negativos": [
+          "{\"NUM_POLIZA\": \"POL002\", \"DAT_FECHA_EXPIRACION_POLIZA\": \"2023-12-31 00:00:00\", \"DAT_FECHA_EXPIRACION_PERSONA\": \"2023-12-29\"}",
+          "{\"NUM_POLIZA\": \"POL002\", \"DAT_FECHA_EXPIRACION_POLIZA\": \"2023-12-31 00:00:00\", \"DAT_FECHA_EXPIRACION_PERSONA\": \"2023-12-30\"}",
+          "{\"NUM_POLIZA\": \"POL003\", \"DAT_FECHA_EXPIRACION_POLIZA\": \"2023-12-31 00:00:00\", \"DAT_FECHA_EXPIRACION_PERSONA\": null}",
+          "{\"NUM_POLIZA\": \"POL004\", \"DAT_FECHA_EXPIRACION_POLIZA\": null, \"DAT_FECHA_EXPIRACION_PERSONA\": \"2023-12-31\"}"
+        ]
+      },
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2007,
+      "atributo": "Fecha de causación del derecho",
+      "cod_regla": "R1",
+      "nom_regla": "no-nulo",
+      "name_yaml": "no-nulo",
+      "campo_consolidacion": "DAT_FECHA_CAUSACION_DERECHO",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "El campo no puede estar vacio o ser nulo",
+      "criticidad": "Alto",
+      "origen": "catalogo",
+      "plantilla": "NO_NULO",
+      "dimension": "COMPLETENESS",
+      "expectativa": "non_null_expectation",
+      "parametros": {},
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2007,
+      "atributo": "Fecha de causación del derecho",
+      "cod_regla": "R2",
+      "nom_regla": "va-formato-fecha",
+      "name_yaml": "va-formato-fecha",
+      "campo_consolidacion": "DAT_FECHA_CAUSACION_DERECHO",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "Validar tipo de campo Fecha",
+      "criticidad": "Alto",
+      "origen": "catalogo",
+      "plantilla": "FORMATO_FECHA",
+      "dimension": "VALIDITY",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "(SAFE.PARSE_DATE('%Y-%m-%d', CAST(DAT_FECHA_CAUSACION_DERECHO AS STRING)) IS NOT NULL) OR DAT_FECHA_CAUSACION_DERECHO IS NULL"
+      },
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2007,
+      "atributo": "Fecha de causación del derecho",
+      "cod_regla": "R3",
+      "nom_regla": "va-fecha-causacion",
+      "name_yaml": "va-fecha-causacion",
+      "campo_consolidacion": "DAT_FECHA_CAUSACION_DERECHO",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "Si el origen es invalidez, debe ser igual a la fecha de dictamen del participante causante de la póliza.\nSi el origen es fallecimiento, debe ser igual a la fecha del fallecimiento de la póliza",
+      "criticidad": "Alto",
+      "origen": "gemini",
+      "plantilla": null,
+      "dimension": "VALIDITY",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "(NOT (UPPER(TRIM(DES_ORIGEN_PRESTACION)) = 'INVALIDEZ') OR (DAT_FECHA_CAUSACION_DERECHO IS NOT DISTINCT FROM SAFE_CAST(DAT_FECHA_DICTAMEN AS DATE))) AND (NOT (UPPER(TRIM(DES_ORIGEN_PRESTACION)) = 'FALLECIMIENTO') OR (DAT_FECHA_CAUSACION_DERECHO IS NOT DISTINCT FROM DAT_FECHA_FALLECIMIENTO))"
+      },
+      "explicacion_ia": "La fecha de causación del derecho debe coincidir con la fecha de dictamen si el origen de la prestación es invalidez, o con la fecha de fallecimiento si el origen es fallecimiento. Se utiliza IS NOT DISTINCT FROM para manejar correctamente los valores NULL (dos NULLs se consideran iguales, y un NULL con un valor no NULL se consideran diferentes).",
+      "confianza_ia": 1.0,
+      "casos_prueba_ia": {
+        "positivos": [
+          "{\"DES_ORIGEN_PRESTACION\": \"Invalidez\", \"DAT_FECHA_CAUSACION_DERECHO\": \"2023-01-01\", \"DAT_FECHA_DICTAMEN\": \"2023-01-01 12:00:00\", \"DAT_FECHA_FALLECIMIENTO\": null}",
+          "{\"DES_ORIGEN_PRESTACION\": \"Fallecimiento\", \"DAT_FECHA_CAUSACION_DERECHO\": \"2023-02-01\", \"DAT_FECHA_DICTAMEN\": null, \"DAT_FECHA_FALLECIMIENTO\": \"2023-02-01\"}",
+          "{\"DES_ORIGEN_PRESTACION\": \"Vejez\", \"DAT_FECHA_CAUSACION_DERECHO\": \"2023-03-01\", \"DAT_FECHA_DICTAMEN\": \"2023-03-02 10:00:00\", \"DAT_FECHA_FALLECIMIENTO\": \"2023-03-03\"}",
+          "{\"DES_ORIGEN_PRESTACION\": \"Invalidez\", \"DAT_FECHA_CAUSACION_DERECHO\": null, \"DAT_FECHA_DICTAMEN\": null, \"DAT_FECHA_FALLECIMIENTO\": null}"
+        ],
+        "negativos": [
+          "{\"DES_ORIGEN_PRESTACION\": \"Invalidez\", \"DAT_FECHA_CAUSACION_DERECHO\": \"2023-01-01\", \"DAT_FECHA_DICTAMEN\": \"2023-01-02 10:00:00\", \"DAT_FECHA_FALLECIMIENTO\": null}",
+          "{\"DES_ORIGEN_PRESTACION\": \"Fallecimiento\", \"DAT_FECHA_CAUSACION_DERECHO\": \"2023-02-01\", \"DAT_FECHA_DICTAMEN\": null, \"DAT_FECHA_FALLECIMIENTO\": \"2023-02-02\"}",
+          "{\"DES_ORIGEN_PRESTACION\": \"Invalidez\", \"DAT_FECHA_CAUSACION_DERECHO\": \"2023-01-01\", \"DAT_FECHA_DICTAMEN\": null, \"DAT_FECHA_FALLECIMIENTO\": null}"
+        ]
+      },
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2008,
+      "atributo": "Fecha estructuración de invalidez",
+      "cod_regla": "R1",
+      "nom_regla": "no-nulo",
+      "name_yaml": "no-nulo",
+      "campo_consolidacion": "DAT_FECHA_DICTAMEN",
+      "tabla_consolidacion": "TBL_PARTICIPANTES_POLIZA",
+      "descripcion": "El campo no puede estar vacio o ser nulo, solo aplica para participantes inválidos",
+      "criticidad": "Alto",
+      "origen": "gemini",
+      "plantilla": null,
+      "dimension": "COMPLETENESS",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "COALESCE(NOT (UPPER(TRIM(DES_CONDICION_PARTICIPANTE)) = 'INVÁLIDO'), FALSE) OR DAT_FECHA_DICTAMEN IS NOT NULL"
+      },
+      "explicacion_ia": "El campo DAT_FECHA_DICTAMEN (Fecha estructuración de invalidez) no puede ser nulo si el participante tiene la condición de 'Inválido'. Si la condición del participante es nula o no es 'Inválido', el campo DAT_FECHA_DICTAMEN puede ser nulo.",
+      "confianza_ia": 1.0,
+      "casos_prueba_ia": {
+        "positivos": [
+          "DES_CONDICION_PARTICIPANTE = 'Inválido', DAT_FECHA_DICTAMEN = '2023-01-01 00:00:00'",
+          "DES_CONDICION_PARTICIPANTE = 'Vigente', DAT_FECHA_DICTAMEN IS NULL",
+          "DES_CONDICION_PARTICIPANTE = 'Vigente', DAT_FECHA_DICTAMEN = '2023-01-01 00:00:00'",
+          "DES_CONDICION_PARTICIPANTE IS NULL, DAT_FECHA_DICTAMEN = '2023-01-01 00:00:00'"
+        ],
+        "negativos": [
+          "DES_CONDICION_PARTICIPANTE = 'Inválido', DAT_FECHA_DICTAMEN IS NULL"
+        ]
+      },
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2008,
+      "atributo": "Fecha estructuración de invalidez",
+      "cod_regla": "R2",
+      "nom_regla": "va-formato-fecha",
+      "name_yaml": "va-formato-fecha",
+      "campo_consolidacion": "DAT_FECHA_DICTAMEN",
+      "tabla_consolidacion": "TBL_PARTICIPANTES_POLIZA",
+      "descripcion": "Validar tipo de campo Fecha",
+      "criticidad": "Alto",
+      "origen": "catalogo",
+      "plantilla": "FORMATO_FECHA",
+      "dimension": "VALIDITY",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "(SAFE.PARSE_DATE('%Y-%m-%d', CAST(DAT_FECHA_DICTAMEN AS STRING)) IS NOT NULL) OR DAT_FECHA_DICTAMEN IS NULL"
+      },
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2012,
+      "atributo": "Fecha de Finalización",
+      "cod_regla": "R1",
+      "nom_regla": "no-nulo",
+      "name_yaml": "no-nulo",
+      "campo_consolidacion": "DAT_FECHA_FINALIZACION",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "El campo no puede estar vacio o ser nulo, aplica solo para las pólizas: Finalizadas, anuladas o revocadas",
+      "criticidad": "Alto",
+      "origen": "gemini",
+      "plantilla": null,
+      "dimension": "COMPLETENESS",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "COALESCE(UPPER(TRIM(DES_ESTADO)) NOT IN ('FINALIZADA', 'ANULADA', 'REVOCADA'), FALSE) OR DAT_FECHA_FINALIZACION IS NOT NULL"
+      },
+      "explicacion_ia": "La regla exige que la columna 'DAT_FECHA_FINALIZACION' no sea nula cuando el estado de la póliza ('DES_ESTADO') es 'Finalizada', 'Anulada' o 'Revocada'. Se aplica la convención de completitud condicional, donde la expresión devuelve TRUE si la condición de excepción se cumple (el estado no es uno de los mencionados) o si el campo 'DAT_FECHA_FINALIZACION' no es nulo.",
+      "confianza_ia": 1.0,
+      "casos_prueba_ia": {
+        "positivos": [
+          "{ \"DES_ESTADO\": \"Vigente\", \"DAT_FECHA_FINALIZACION\": null }",
+          "{ \"DES_ESTADO\": \"Finalizada\", \"DAT_FECHA_FINALIZACION\": \"2023-01-01\" }",
+          "{ \"DES_ESTADO\": \"Anulada\", \"DAT_FECHA_FINALIZACION\": \"2022-05-15\" }"
+        ],
+        "negativos": [
+          "{ \"DES_ESTADO\": \"Finalizada\", \"DAT_FECHA_FINALIZACION\": null }",
+          "{ \"DES_ESTADO\": \"Anulada\", \"DAT_FECHA_FINALIZACION\": null }",
+          "{ \"DES_ESTADO\": \"Revocada\", \"DAT_FECHA_FINALIZACION\": null }"
+        ]
+      },
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2012,
+      "atributo": "Fecha de Finalización",
+      "cod_regla": "R2",
+      "nom_regla": "va-formato-fecha",
+      "name_yaml": "va-formato-fecha",
+      "campo_consolidacion": "DAT_FECHA_FINALIZACION",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "Validar tipo de campo Fecha",
+      "criticidad": "Alto",
+      "origen": "catalogo",
+      "plantilla": "FORMATO_FECHA",
+      "dimension": "VALIDITY",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "(SAFE.PARSE_DATE('%Y-%m-%d', CAST(DAT_FECHA_FINALIZACION AS STRING)) IS NOT NULL) OR DAT_FECHA_FINALIZACION IS NULL"
+      },
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2013,
+      "atributo": "Razón de la finalización",
+      "cod_regla": "R1",
+      "nom_regla": "no-nulo",
+      "name_yaml": "no-nulo",
+      "campo_consolidacion": "DES_RAZON_FINALIZACION",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "El campo no puede estar vacio o ser nulo, aplica solo para las pólizas: Finalizadas, anuladas o revocadas",
+      "criticidad": "Alto",
+      "origen": "gemini",
+      "plantilla": null,
+      "dimension": "COMPLETENESS",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "COALESCE(NOT (UPPER(TRIM(DES_ESTADO)) IN ('FINALIZADA', 'ANULADA', 'REVOCADA')), FALSE) OR NULLIF(TRIM(CAST(DES_RAZON_FINALIZACION AS STRING)), '') IS NOT NULL"
+      },
+      "explicacion_ia": "La regla valida que el campo 'Razón de la finalización' (DES_RAZON_FINALIZACION) no sea nulo ni vacío. Esta obligatoriedad aplica únicamente cuando el 'Estado de la póliza' (DES_ESTADO) es 'Finalizada', 'Anulada' o 'Revocada'. Si el estado de la póliza no es uno de estos, el campo DES_RAZON_FINALIZACION puede ser nulo o vacío y la regla se considerará cumplida.",
+      "confianza_ia": 1.0,
+      "casos_prueba_ia": {
+        "positivos": [
+          "DES_ESTADO = 'Vigente', DES_RAZON_FINALIZACION = NULL",
+          "DES_ESTADO = 'Finalizada', DES_RAZON_FINALIZACION = 'Cierre por antigüedad'",
+          "DES_ESTADO = 'Anulada', DES_RAZON_FINALIZACION = 'Error en emisión'"
+        ],
+        "negativos": [
+          "DES_ESTADO = 'Finalizada', DES_RAZON_FINALIZACION = NULL",
+          "DES_ESTADO = 'Anulada', DES_RAZON_FINALIZACION = ''",
+          "DES_ESTADO = 'Revocada', DES_RAZON_FINALIZACION = '   '"
+        ]
+      },
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2013,
+      "atributo": "Razón de la finalización",
+      "cod_regla": "R2",
+      "nom_regla": "va-razon-fin",
+      "name_yaml": "va-razon-fin",
+      "campo_consolidacion": "DES_RAZON_FINALIZACION",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "Valores que puede tomar: \n\nCuando se finaliza la póliza validar:\n\nFallecimiento último beneficiario de ley, Recalificación de invalidez, Negación de la sustitución pnesional.\n\nCuando se anula:\n\nExpedida por error, Parámetros errados, Fraude detectado",
+      "criticidad": "Alto",
+      "origen": "gemini",
+      "plantilla": null,
+      "dimension": "VALIDITY",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "((NOT (UPPER(TRIM(DES_ESTADO)) = 'FINALIZADA') OR UPPER(TRIM(DES_RAZON_FINALIZACION)) IN ('FALLECIMIENTO ÚLTIMO BENEFICIARIO DE LEY', 'RECALIFICACIÓN DE INVALIDEZ', 'NEGACIÓN DE LA SUSTITUCIÓN PNESIONAL')) AND (NOT (UPPER(TRIM(DES_ESTADO)) = 'ANULADA') OR UPPER(TRIM(DES_RAZON_FINALIZACION)) IN ('EXPEDIDA POR ERROR', 'PARÁMETROS ERRADOS', 'FRAUDE DETECTADO')))"
+      },
+      "explicacion_ia": "La regla valida que el campo 'Razón de la finalización' (DES_RAZON_FINALIZACION) contenga un valor válido según el 'Estado de la póliza' (DES_ESTADO). Si la póliza está 'Finalizada', la razón debe ser una de las causas de finalización especificadas. Si la póliza está 'Anulada', la razón debe ser una de las causas de anulación especificadas. Para cualquier otro estado de la póliza, esta regla se considera cumplida, ya que no aplica una restricción específica sobre la razón de finalización. Se utiliza UPPER(TRIM()) para una comparación de texto robusta y se manejan implícitamente los valores NULL para DES_RAZON_FINALIZACION, de modo que si el estado requiere una razón, un NULL incumplirá la regla.",
+      "confianza_ia": 1.0,
+      "casos_prueba_ia": {
+        "positivos": [
+          "{ \"DES_ESTADO\": \"Vigente\", \"DES_RAZON_FINALIZACION\": null }",
+          "{ \"DES_ESTADO\": \"Finalizada\", \"DES_RAZON_FINALIZACION\": \"Fallecimiento último beneficiario de ley\" }",
+          "{ \"DES_ESTADO\": \"Anulada\", \"DES_RAZON_FINALIZACION\": \"Expedida por error\" }",
+          "{ \"DES_ESTADO\": \"Revocada\", \"DES_RAZON_FINALIZACION\": \"Cualquier otra razón\" }"
+        ],
+        "negativos": [
+          "{ \"DES_ESTADO\": \"Finalizada\", \"DES_RAZON_FINALIZACION\": null }",
+          "{ \"DES_ESTADO\": \"Finalizada\", \"DES_RAZON_FINALIZACION\": \"Expedida por error\" }",
+          "{ \"DES_ESTADO\": \"Anulada\", \"DES_RAZON_FINALIZACION\": \"Fallecimiento último beneficiario de ley\" }",
+          "{ \"DES_ESTADO\": \"Anulada\", \"DES_RAZON_FINALIZACION\": null }"
+        ]
+      },
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2027,
+      "atributo": "Fecha de expiración del participante",
+      "cod_regla": "R1",
+      "nom_regla": "no-nulo",
+      "name_yaml": "no-nulo",
+      "campo_consolidacion": "DAT_FECHA_EXPIRACION_PERSONA",
+      "tabla_consolidacion": "TBL_PARTICIPANTES_POLIZA",
+      "descripcion": "El campo no puede estar vacio o ser nulo",
+      "criticidad": "Alto",
+      "origen": "catalogo",
+      "plantilla": "NO_NULO",
+      "dimension": "COMPLETENESS",
+      "expectativa": "non_null_expectation",
+      "parametros": {},
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2027,
+      "atributo": "Fecha de expiración del participante",
+      "cod_regla": "R2",
+      "nom_regla": "va-fecha-expiracion",
+      "name_yaml": "va-fecha-expiracion",
+      "campo_consolidacion": "DAT_FECHA_EXPIRACION_PERSONA",
+      "tabla_consolidacion": "TBL_PARTICIPANTES_POLIZA",
+      "descripcion": "Validar que la fecha sea igual a: 110 años más de la fecha de nacimiento del participante. Aplica para todos, menos para: Hijos Sanos y Compañeros/Conyuge temporal.\n\nHijo Sano: Validar que la fecha sea hasta que ese participante cumpla los 25 años\n\nCónyuge o Compañera(o) Temporal: Validar que la fecha sea 20 años a partir de la fecha de causación del derecho",
+      "criticidad": "Alto",
+      "origen": "gemini",
+      "plantilla": null,
+      "dimension": "VALIDITY",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "DAT_FECHA_EXPIRACION_PERSONA IS NOT DISTINCT FROM (CASE WHEN UPPER(TRIM(DES_TIPO_PARTICIPANTE)) = 'HIJA(O)' THEN DATE_ADD(DAT_FECHA_NACIMIENTO, INTERVAL 25 YEAR) WHEN UPPER(TRIM(FLG_CONYUGE_COMPANERO)) = 'SI' THEN DATE_ADD(DAT_FECHA_CAUSACION_DERECHO, INTERVAL 20 YEAR) ELSE DATE_ADD(DAT_FECHA_NACIMIENTO, INTERVAL 110 YEAR) END)"
+      },
+      "explicacion_ia": "La expresión valida que la fecha de expiración del participante (DAT_FECHA_EXPIRACION_PERSONA) coincida con la fecha calculada según el tipo de participante. Si el participante es 'Hija(o)', la fecha esperada es 25 años después de su fecha de nacimiento. Si es un 'Cónyuge o Compañera(o) Temporal', la fecha esperada es 20 años después de la fecha de causación del derecho. Para todos los demás participantes, la fecha esperada es 110 años después de su fecha de nacimiento. Se utiliza 'IS NOT DISTINCT FROM' para manejar correctamente las comparaciones cuando alguno de los valores (la fecha real o la calculada) es NULL.",
+      "confianza_ia": 1,
+      "casos_prueba_ia": {
+        "positivos": [
+          "{\"DAT_FECHA_EXPIRACION_PERSONA\": \"2060-01-01\", \"DAT_FECHA_NACIMIENTO\": \"1950-01-01\", \"DES_TIPO_PARTICIPANTE\": \"Causante\", \"FLG_CONYUGE_COMPANERO\": \"No\", \"DAT_FECHA_CAUSACION_DERECHO\": null}",
+          "{\"DAT_FECHA_EXPIRACION_PERSONA\": \"2025-05-15\", \"DAT_FECHA_NACIMIENTO\": \"2000-05-15\", \"DES_TIPO_PARTICIPANTE\": \"Hija(o)\", \"FLG_CONYUGE_COMPANERO\": \"No\", \"DAT_FECHA_CAUSACION_DERECHO\": null}",
+          "{\"DAT_FECHA_EXPIRACION_PERSONA\": \"2030-03-20\", \"DAT_FECHA_NACIMIENTO\": \"1970-01-01\", \"DES_TIPO_PARTICIPANTE\": \"Cónyuge\", \"FLG_CONYUGE_COMPANERO\": \"Si\", \"DAT_FECHA_CAUSACION_DERECHO\": \"2010-03-20\"}",
+          "{\"DAT_FECHA_EXPIRACION_PERSONA\": null, \"DAT_FECHA_NACIMIENTO\": null, \"DES_TIPO_PARTICIPANTE\": \"Hija(o)\", \"FLG_CONYUGE_COMPANERO\": \"No\", \"DAT_FECHA_CAUSACION_DERECHO\": null}"
+        ],
+        "negativos": [
+          "{\"DAT_FECHA_EXPIRACION_PERSONA\": \"2059-01-01\", \"DAT_FECHA_NACIMIENTO\": \"1950-01-01\", \"DES_TIPO_PARTICIPANTE\": \"Causante\", \"FLG_CONYUGE_COMPANERO\": \"No\", \"DAT_FECHA_CAUSACION_DERECHO\": null}",
+          "{\"DAT_FECHA_EXPIRACION_PERSONA\": \"2026-05-15\", \"DAT_FECHA_NACIMIENTO\": \"2000-05-15\", \"DES_TIPO_PARTICIPANTE\": \"Hija(o)\", \"FLG_CONYUGE_COMPANERO\": \"No\", \"DAT_FECHA_CAUSACION_DERECHO\": null}",
+          "{\"DAT_FECHA_EXPIRACION_PERSONA\": \"2030-03-21\", \"DAT_FECHA_NACIMIENTO\": \"1970-01-01\", \"DES_TIPO_PARTICIPANTE\": \"Cónyuge\", \"FLG_CONYUGE_COMPANERO\": \"Si\", \"DAT_FECHA_CAUSACION_DERECHO\": \"2010-03-20\"}",
+          "{\"DAT_FECHA_EXPIRACION_PERSONA\": null, \"DAT_FECHA_NACIMIENTO\": \"1950-01-01\", \"DES_TIPO_PARTICIPANTE\": \"Causante\", \"FLG_CONYUGE_COMPANERO\": \"No\", \"DAT_FECHA_CAUSACION_DERECHO\": null}"
+        ]
+      },
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2026,
+      "atributo": "Fecha Fallecimiento",
+      "cod_regla": "R1",
+      "nom_regla": "no-nulo",
+      "name_yaml": "no-nulo",
+      "campo_consolidacion": "DAT_FECHA_FALLECIMIENTO",
+      "tabla_consolidacion": "TBL_PARTICIPANTES_POLIZA",
+      "descripcion": "Los participantes de tipo Causante de Sobrevivencia deben tener el campo diligenciado.\nPara los beneficiarios aplica cuando el estado del participante sea igual a finalizado.",
+      "criticidad": "Alto",
+      "origen": "gemini",
+      "plantilla": null,
+      "dimension": "COMPLETENESS",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "COALESCE(NOT ((UPPER(TRIM(DES_TIPO_PARTICIPANTE)) = 'CAUSANTE' AND UPPER(TRIM(NOM_POLIZA)) LIKE '%SOBREVIVENCIA%') OR (UPPER(TRIM(DES_TIPO_PARTICIPANTE)) <> 'CAUSANTE' AND UPPER(TRIM(DES_ESTADO_PARTICIPANTE)) = 'FINALIZADO')), FALSE) OR DAT_FECHA_FALLECIMIENTO IS NOT NULL"
+      },
+      "explicacion_ia": "La regla establece que la 'Fecha Fallecimiento' (DAT_FECHA_FALLECIMIENTO) debe estar diligenciada (no nula) bajo dos condiciones: 1) Si el participante es de tipo 'Causante' y la póliza es de 'Sobrevivencia' (identificado por 'NOM_POLIZA' conteniendo 'SOBREVIVENCIA'). 2) Si el participante no es 'Causante' (es decir, es un beneficiario) y el 'Estado del participante' (DES_ESTADO_PARTICIPANTE) es 'Finalizado'. La expresión devuelve TRUE si ninguna de estas condiciones se cumple (permitiendo que el campo sea nulo), o si el campo 'DAT_FECHA_FALLECIMIENTO' no es nulo cuando alguna de las condiciones se cumple. Se utiliza COALESCE para manejar los casos en que los campos de la condición puedan ser nulos, siguiendo la convención de que si la condición de excepción no puede ser determinada, el campo se considera obligatorio.",
+      "confianza_ia": 0.95,
+      "casos_prueba_ia": {
+        "positivos": [
+          "DES_TIPO_PARTICIPANTE = 'Causante', NOM_POLIZA = 'Renta Vitalicia Inmediata Sobrevivencia', DAT_FECHA_FALLECIMIENTO = '2020-01-01'",
+          "DES_TIPO_PARTICIPANTE = 'Hija(o)', DES_ESTADO_PARTICIPANTE = 'Finalizado', DAT_FECHA_FALLECIMIENTO = '2020-01-01'",
+          "DES_TIPO_PARTICIPANTE = 'Causante', NOM_POLIZA = 'Renta Vitalicia Inmediata Invalidez', DAT_FECHA_FALLECIMIENTO = NULL",
+          "DES_TIPO_PARTICIPANTE = 'Hija(o)', DES_ESTADO_PARTICIPANTE = 'Vigente', DAT_FECHA_FALLECIMIENTO = NULL"
+        ],
+        "negativos": [
+          "DES_TIPO_PARTICIPANTE = 'Causante', NOM_POLIZA = 'Renta Vitalicia Inmediata Sobrevivencia', DAT_FECHA_FALLECIMIENTO = NULL",
+          "DES_TIPO_PARTICIPANTE = 'Hija(o)', DES_ESTADO_PARTICIPANTE = 'Finalizado', DAT_FECHA_FALLECIMIENTO = NULL"
+        ]
+      },
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2026,
+      "atributo": "Fecha Fallecimiento",
+      "cod_regla": "R2",
+      "nom_regla": "va-formato-fecha",
+      "name_yaml": "va-formato-fecha",
+      "campo_consolidacion": "DAT_FECHA_FALLECIMIENTO",
+      "tabla_consolidacion": "TBL_PARTICIPANTES_POLIZA",
+      "descripcion": "Validar tipo de campo Fecha",
+      "criticidad": "Alto",
+      "origen": "catalogo",
+      "plantilla": "FORMATO_FECHA",
+      "dimension": "VALIDITY",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "(SAFE.PARSE_DATE('%Y-%m-%d', CAST(DAT_FECHA_FALLECIMIENTO AS STRING)) IS NOT NULL) OR DAT_FECHA_FALLECIMIENTO IS NULL"
+      },
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2022,
+      "atributo": "AFP Origen",
+      "cod_regla": "R1",
+      "nom_regla": "no-nulo",
+      "name_yaml": "no-nulo",
+      "campo_consolidacion": "DES_AFP_ORIGEN",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "El campo no puede estar vacio o ser nulo",
+      "criticidad": "Bajo",
+      "origen": "catalogo",
+      "plantilla": "NO_NULO",
+      "dimension": "COMPLETENESS",
+      "expectativa": "non_null_expectation",
+      "parametros": {},
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2022,
+      "atributo": "AFP Origen",
+      "cod_regla": "R2",
+      "nom_regla": "va-afp",
+      "name_yaml": "va-afp",
+      "campo_consolidacion": "DES_AFP_ORIGEN",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "Valores posibles: Protección S.A.",
+      "criticidad": "Bajo",
+      "origen": "catalogo",
+      "plantilla": "LISTA_REFERENCIA",
+      "dimension": "VALIDITY",
+      "expectativa": "set_expectation",
+      "parametros": {
+        "values": [
+          "Protección S.A."
+        ]
+      },
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2018,
+      "atributo": "Origen de sustitución pensional",
+      "cod_regla": "R1",
+      "nom_regla": "no-nulo",
+      "name_yaml": "no-nulo",
+      "campo_consolidacion": "FLG_SUSTITUCION_PENSIONAL",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "El campo no puede estar vacio o ser nulo",
+      "criticidad": "Bajo",
+      "origen": "catalogo",
+      "plantilla": "NO_NULO",
+      "dimension": "COMPLETENESS",
+      "expectativa": "non_null_expectation",
+      "parametros": {},
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2018,
+      "atributo": "Origen de sustitución pensional",
+      "cod_regla": "R2",
+      "nom_regla": "va-origen-sustitucion",
+      "name_yaml": "va-origen-sustitucion",
+      "campo_consolidacion": "FLG_SUSTITUCION_PENSIONAL",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "Debe estar marcado (true) cuando la cobertura inicial sea vejez o invalidez y la cobertura actual en sobrevivencia.\n\nEn caso contrario no deberia estar marcado (false).",
+      "criticidad": "Bajo",
+      "origen": "gemini",
+      "plantilla": null,
+      "dimension": "VALIDITY",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "(UPPER(TRIM(DES_ORIGEN_PRESTACION)) IN ('VEJEZ', 'INVALIDEZ') AND UPPER(TRIM(DES_COBERTURA)) = 'SOBREVIVENCIA' AND UPPER(TRIM(FLG_SUSTITUCION_PENSIONAL)) = 'SI') OR (NOT (UPPER(TRIM(DES_ORIGEN_PRESTACION)) IN ('VEJEZ', 'INVALIDEZ') AND UPPER(TRIM(DES_COBERTURA)) = 'SOBREVIVENCIA') AND UPPER(TRIM(FLG_SUSTITUCION_PENSIONAL)) = 'NO')"
+      },
+      "explicacion_ia": "La expresión verifica que el campo FLG_SUSTITUCION_PENSIONAL esté marcado como 'SI' (true) si la cobertura inicial (DES_ORIGEN_PRESTACION) es 'Vejez' o 'Invalidez' Y la cobertura actual (DES_COBERTURA) es 'Sobrevivencia'. En cualquier otro caso, FLG_SUSTITUCION_PENSIONAL debe estar marcado como 'NO' (false). Se utilizan UPPER(TRIM()) para asegurar comparaciones robustas de texto y se asume que 'Si'/'No' son los valores esperados para el flag.",
+      "confianza_ia": 1.0,
+      "casos_prueba_ia": {
+        "positivos": [
+          "{ \"DES_ORIGEN_PRESTACION\": \"Vejez\", \"DES_COBERTURA\": \"Sobrevivencia\", \"FLG_SUSTITUCION_PENSIONAL\": \"Si\" }",
+          "{ \"DES_ORIGEN_PRESTACION\": \"Invalidez\", \"DES_COBERTURA\": \"Sobrevivencia\", \"FLG_SUSTITUCION_PENSIONAL\": \"Si\" }",
+          "{ \"DES_ORIGEN_PRESTACION\": \"Fallecimiento\", \"DES_COBERTURA\": \"Sobrevivencia\", \"FLG_SUSTITUCION_PENSIONAL\": \"No\" }",
+          "{ \"DES_ORIGEN_PRESTACION\": \"Vejez\", \"DES_COBERTURA\": \"Otra Cobertura\", \"FLG_SUSTITUCION_PENSIONAL\": \"No\" }",
+          "{ \"DES_ORIGEN_PRESTACION\": null, \"DES_COBERTURA\": \"Sobrevivencia\", \"FLG_SUSTITUCION_PENSIONAL\": \"No\" }",
+          "{ \"DES_ORIGEN_PRESTACION\": \"Vejez\", \"DES_COBERTURA\": null, \"FLG_SUSTITUCION_PENSIONAL\": \"No\" }"
+        ],
+        "negativos": [
+          "{ \"DES_ORIGEN_PRESTACION\": \"Vejez\", \"DES_COBERTURA\": \"Sobrevivencia\", \"FLG_SUSTITUCION_PENSIONAL\": \"No\" }",
+          "{ \"DES_ORIGEN_PRESTACION\": \"Invalidez\", \"DES_COBERTURA\": \"Sobrevivencia\", \"FLG_SUSTITUCION_PENSIONAL\": \"No\" }",
+          "{ \"DES_ORIGEN_PRESTACION\": \"Fallecimiento\", \"DES_COBERTURA\": \"Sobrevivencia\", \"FLG_SUSTITUCION_PENSIONAL\": \"Si\" }",
+          "{ \"DES_ORIGEN_PRESTACION\": \"Vejez\", \"DES_COBERTURA\": \"Otra Cobertura\", \"FLG_SUSTITUCION_PENSIONAL\": \"Si\" }",
+          "{ \"DES_ORIGEN_PRESTACION\": \"Vejez\", \"DES_COBERTURA\": \"Sobrevivencia\", \"FLG_SUSTITUCION_PENSIONAL\": null }",
+          "{ \"DES_ORIGEN_PRESTACION\": null, \"DES_COBERTURA\": \"Sobrevivencia\", \"FLG_SUSTITUCION_PENSIONAL\": \"Si\" }"
+        ]
+      },
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2016,
+      "atributo": "Número de mesadas",
+      "cod_regla": "R1",
+      "nom_regla": "no-nulo",
+      "name_yaml": "no-nulo",
+      "campo_consolidacion": "NUM_MESADAS",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "El campo no puede estar vacio o ser nulo",
+      "criticidad": "Bajo",
+      "origen": "catalogo",
+      "plantilla": "NO_NULO",
+      "dimension": "COMPLETENESS",
+      "expectativa": "non_null_expectation",
+      "parametros": {},
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2016,
+      "atributo": "Número de mesadas",
+      "cod_regla": "R2",
+      "nom_regla": "va-num-mesadas",
+      "name_yaml": "va-num-mesadas",
+      "campo_consolidacion": "NUM_MESADAS",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "Valores posibles: 13 o 14",
+      "criticidad": "Bajo",
+      "origen": "catalogo",
+      "plantilla": "LISTA_REFERENCIA",
+      "dimension": "VALIDITY",
+      "expectativa": "set_expectation",
+      "parametros": {
+        "values": [
+          "13",
+          "14"
+        ]
+      },
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2017,
+      "atributo": "IBL",
+      "cod_regla": "R1",
+      "nom_regla": "Debe estar marcado (true) cuando la cobertura inicial sea vejez o invalidez y la cobertura actual en sobrevivencia.\n\nEn caso contrario no deberia estar marcado (false).",
+      "name_yaml": "debe-estar-marcado-true-cuando-la-cobertura-inicial-sea-vejez-o",
+      "campo_consolidacion": "VAL_IBL",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "El campo no puede estar vacio o ser nulo, aplica para sobrevivencia e invalidez, vejez NO.",
+      "criticidad": "Alto",
+      "origen": "gemini",
+      "plantilla": null,
+      "dimension": "COMPLETENESS",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "NOT (COALESCE(UPPER(TRIM(DES_ORIGEN_PRESTACION)) IN ('FALLECIMIENTO', 'INVALIDEZ'), FALSE)) OR NULLIF(TRIM(CAST(VAL_IBL AS STRING)), '') IS NOT NULL"
+      },
+      "explicacion_ia": "La regla de completitud establece que el campo VAL_IBL no puede ser nulo o vacío si el origen de la prestación (DES_ORIGEN_PRESTACION) es 'Fallecimiento' o 'Invalidez'. En cualquier otro caso (incluyendo 'Vejez', valores no reconocidos o nulos en DES_ORIGEN_PRESTACION), el campo VAL_IBL es opcional. La expresión verifica que si la condición de obligatoriedad se cumple, entonces VAL_IBL no sea nulo ni vacío.",
+      "confianza_ia": 1.0,
+      "casos_prueba_ia": {
+        "positivos": [
+          "DES_ORIGEN_PRESTACION = 'Fallecimiento', VAL_IBL = 100.0",
+          "DES_ORIGEN_PRESTACION = 'Invalidez', VAL_IBL = 50.5",
+          "DES_ORIGEN_PRESTACION = 'Vejez', VAL_IBL = NULL",
+          "DES_ORIGEN_PRESTACION = NULL, VAL_IBL = NULL",
+          "DES_ORIGEN_PRESTACION = 'Otro', VAL_IBL = NULL"
+        ],
+        "negativos": [
+          "DES_ORIGEN_PRESTACION = 'Fallecimiento', VAL_IBL = NULL",
+          "DES_ORIGEN_PRESTACION = 'Invalidez', VAL_IBL = NULL"
+        ]
+      },
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2017,
+      "atributo": "IBL",
+      "cod_regla": "R2",
+      "nom_regla": "va-dato-numerico",
+      "name_yaml": "va-dato-numerico",
+      "campo_consolidacion": "VAL_IBL",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "Validar que el campo sea numérico",
+      "criticidad": "Alto",
+      "origen": "catalogo",
+      "plantilla": "DATO_NUMERICO",
+      "dimension": "VALIDITY",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "SAFE_CAST(VAL_IBL AS FLOAT64) IS NOT NULL OR VAL_IBL IS NULL"
+      },
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2019,
+      "atributo": "Prima única",
+      "cod_regla": "R1",
+      "nom_regla": "no-nulo",
+      "name_yaml": "no-nulo",
+      "campo_consolidacion": "VAL_MONTO_PRIMA",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "El campo no puede estar vacio o ser nulo",
+      "criticidad": "Bajo",
+      "origen": "catalogo",
+      "plantilla": "NO_NULO",
+      "dimension": "COMPLETENESS",
+      "expectativa": "non_null_expectation",
+      "parametros": {},
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2019,
+      "atributo": "Prima única",
+      "cod_regla": "R2",
+      "nom_regla": "va-dato-numerico",
+      "name_yaml": "va-dato-numerico",
+      "campo_consolidacion": "VAL_MONTO_PRIMA",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "El campo debe ser numérico",
+      "criticidad": "Bajo",
+      "origen": "catalogo",
+      "plantilla": "DATO_NUMERICO",
+      "dimension": "VALIDITY",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "SAFE_CAST(VAL_MONTO_PRIMA AS FLOAT64) IS NOT NULL OR VAL_MONTO_PRIMA IS NULL"
+      },
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2020,
+      "atributo": "valor de mesada",
+      "cod_regla": "R1",
+      "nom_regla": "no-nulo",
+      "name_yaml": "no-nulo",
+      "campo_consolidacion": "VAL_VALOR_MESADA",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "El campo no puede estar vacio o ser nulo",
+      "criticidad": "Bajo",
+      "origen": "catalogo",
+      "plantilla": "NO_NULO",
+      "dimension": "COMPLETENESS",
+      "expectativa": "non_null_expectation",
+      "parametros": {},
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2020,
+      "atributo": "valor de mesada",
+      "cod_regla": "R2",
+      "nom_regla": "va-dato-numerico",
+      "name_yaml": "va-dato-numerico",
+      "campo_consolidacion": "VAL_VALOR_MESADA",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "El campo debe ser numérico",
+      "criticidad": "Bajo",
+      "origen": "catalogo",
+      "plantilla": "DATO_NUMERICO",
+      "dimension": "VALIDITY",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "SAFE_CAST(VAL_VALOR_MESADA AS FLOAT64) IS NOT NULL OR VAL_VALOR_MESADA IS NULL"
+      },
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2020,
+      "atributo": "valor de mesada",
+      "cod_regla": "R3",
+      "nom_regla": "va-valor-mesada",
+      "name_yaml": "va-valor-mesada",
+      "campo_consolidacion": "VAL_VALOR_MESADA",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "El valor no debe ser inferior al SMLV actual",
+      "criticidad": "Bajo",
+      "origen": "gemini",
+      "plantilla": null,
+      "dimension": "VALIDITY",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "VAL_VALOR_MESADA IS NULL OR SAFE_CAST(VAL_VALOR_MESADA AS NUMERIC) >= VAL_SMLV"
+      },
+      "explicacion_ia": "La regla de VALIDEZ establece que el 'valor de mesada' (VAL_VALOR_MESADA) no debe ser inferior al 'SMLV actual' (VAL_SMLV). Se permite que VAL_VALOR_MESADA sea NULL, de acuerdo con la convención para reglas de VALIDEZ. La comparación se realiza asegurando la compatibilidad de tipos mediante SAFE_CAST.",
+      "confianza_ia": 1.0,
+      "casos_prueba_ia": {
+        "positivos": [
+          "VAL_VALOR_MESADA = 1200000, VAL_SMLV = 1000000",
+          "VAL_VALOR_MESADA = 1000000, VAL_SMLV = 1000000",
+          "VAL_VALOR_MESADA = NULL, VAL_SMLV = 1000000"
+        ],
+        "negativos": [
+          "VAL_VALOR_MESADA = 900000, VAL_SMLV = 1000000"
+        ]
+      },
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2021,
+      "atributo": "Referencia de pago",
+      "cod_regla": "R1",
+      "nom_regla": "no-nulo",
+      "name_yaml": "no-nulo",
+      "campo_consolidacion": "NUM_REFERENCIA_PAGO",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "El campo no puede estar vacio o ser nulo",
+      "criticidad": "Bajo",
+      "origen": "catalogo",
+      "plantilla": "NO_NULO",
+      "dimension": "COMPLETENESS",
+      "expectativa": "non_null_expectation",
+      "parametros": {},
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2021,
+      "atributo": "Referencia de pago",
+      "cod_regla": "R2",
+      "nom_regla": "va-dato-numerico",
+      "name_yaml": "va-dato-numerico",
+      "campo_consolidacion": "NUM_REFERENCIA_PAGO",
+      "tabla_consolidacion": "TBL_POLIZA_SEGUROS",
+      "descripcion": "El campo debe ser numérico",
+      "criticidad": "Bajo",
+      "origen": "catalogo",
+      "plantilla": "DATO_NUMERICO",
+      "dimension": "VALIDITY",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "SAFE_CAST(NUM_REFERENCIA_PAGO AS FLOAT64) IS NOT NULL OR NUM_REFERENCIA_PAGO IS NULL"
+      },
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2023,
+      "atributo": "Pago mensual bruto",
+      "cod_regla": "R1",
+      "nom_regla": "no-nulo",
+      "name_yaml": "no-nulo",
+      "campo_consolidacion": "VAL_MESADA_ACTUAL",
+      "tabla_consolidacion": "TBL_PARTICIPANTES_POLIZA",
+      "descripcion": "El campo no puede estar vacio o ser nulo",
+      "criticidad": "Alto",
+      "origen": "catalogo",
+      "plantilla": "NO_NULO",
+      "dimension": "COMPLETENESS",
+      "expectativa": "non_null_expectation",
+      "parametros": {},
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2023,
+      "atributo": "Pago mensual bruto",
+      "cod_regla": "R2",
+      "nom_regla": "va-dato-numerico",
+      "name_yaml": "va-dato-numerico",
+      "campo_consolidacion": "VAL_MESADA_ACTUAL",
+      "tabla_consolidacion": "TBL_PARTICIPANTES_POLIZA",
+      "descripcion": "El campo debe ser numérico",
+      "criticidad": "Alto",
+      "origen": "catalogo",
+      "plantilla": "DATO_NUMERICO",
+      "dimension": "VALIDITY",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "SAFE_CAST(VAL_MESADA_ACTUAL AS FLOAT64) IS NOT NULL OR VAL_MESADA_ACTUAL IS NULL"
+      },
+      "explicacion_ia": null,
+      "confianza_ia": null,
+      "casos_prueba_ia": null,
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    },
+    {
+      "cod_atributo": 2023,
+      "atributo": "Pago mensual bruto",
+      "cod_regla": "R3",
+      "nom_regla": "va-pago-bruto",
+      "name_yaml": "va-pago-bruto",
+      "campo_consolidacion": "VAL_MESADA_ACTUAL",
+      "tabla_consolidacion": "TBL_PARTICIPANTES_POLIZA",
+      "descripcion": "El valor debe coincidir con la multiplicación del valor de la mesada por el valor del porcentaje de participación que tiene el participante",
+      "criticidad": "Alto",
+      "origen": "gemini",
+      "plantilla": null,
+      "dimension": "VALIDITY",
+      "expectativa": "rowConditionExpectation",
+      "parametros": {
+        "sqlExpression": "VAL_MESADA_ACTUAL IS NULL OR (VAL_MESADA_ACTUAL = VAL_VALOR_MESADA * VAL_PORCENTAJE_DERECHO_BENEFICIARIO)"
+      },
+      "explicacion_ia": "La regla de VALIDEZ establece que el 'Pago mensual bruto' (VAL_MESADA_ACTUAL) debe ser igual al producto de 'valor de mesada' (VAL_VALOR_MESADA) por el 'Porcentaje del Participante' (VAL_PORCENTAJE_DERECHO_BENEFICIARIO). Se permite que VAL_MESADA_ACTUAL sea NULL, según la convención para reglas de VALIDEZ.",
+      "confianza_ia": 1.0,
+      "casos_prueba_ia": {
+        "positivos": [
+          "VAL_MESADA_ACTUAL = 100.0, VAL_VALOR_MESADA = 1000.0, VAL_PORCENTAJE_DERECHO_BENEFICIARIO = 0.1",
+          "VAL_MESADA_ACTUAL = NULL, VAL_VALOR_MESADA = 500.0, VAL_PORCENTAJE_DERECHO_BENEFICIARIO = 0.5",
+          "VAL_MESADA_ACTUAL = 0.0, VAL_VALOR_MESADA = 0.0, VAL_PORCENTAJE_DERECHO_BENEFICIARIO = 0.2"
+        ],
+        "negativos": [
+          "VAL_MESADA_ACTUAL = 99.0, VAL_VALOR_MESADA = 1000.0, VAL_PORCENTAJE_DERECHO_BENEFICIARIO = 0.1",
+          "VAL_MESADA_ACTUAL = 100.0, VAL_VALOR_MESADA = NULL, VAL_PORCENTAJE_DERECHO_BENEFICIARIO = 0.1",
+          "VAL_MESADA_ACTUAL = 100.0, VAL_VALOR_MESADA = 1000.0, VAL_PORCENTAJE_DERECHO_BENEFICIARIO = NULL"
+        ]
+      },
+      "valida": true,
+      "errores": [],
+      "advertencias": []
+    }
+  ]
+}

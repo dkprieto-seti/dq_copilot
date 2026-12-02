@@ -1,0 +1,313 @@
+#
+# Reglas dominio de clientes
+# Vista: asu-data-dev.gcp_ds_asu_zona_consumo_interno_dominio_clientes_dev.VW_CLIENTES
+# Generado por DQ Copilot (ejecución 20261126T202020Z-721a58, 2026-11-26T20:20:26+00:00). Requiere revisión humana.
+#
+samplingPercent: 100
+rowFilter:
+rules:
+  - column: NUM_POLIZA
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: COD_TIPO_DOCUMENTO
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: COD_TIPO_DOCUMENTO
+    dimension: VALIDITY
+    name: lista-referencia
+    description: Valida los valores de la lista de referencia (CC , TI, RCN, CE, Pasaporte, PEP, NIT)
+    ignore_null: true
+    threshold: 0.95
+    set_expectation:
+      values:
+        - CC
+        - TI
+        - RCN
+        - CE
+        - Pasaporte
+        - PEP
+        - NIT
+  - column: COD_TIPO_DOCUMENTO
+    dimension: VALIDITY
+    name: no-numerico
+    description: El campo no debe contener datos númericos
+    ignore_null: false
+    threshold: 0.98
+    rowConditionExpectation:
+      sqlExpression: SAFE_CAST(COD_TIPO_DOCUMENTO AS FLOAT64) IS NULL
+  - column: NUM_DOCUMENTO
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: NUM_DOCUMENTO
+    dimension: VALIDITY
+    name: dato-numerico
+    description: Solo deberia contener números, no debe tener combinación de números con letras.
+    ignore_null: false
+    threshold: 0.98
+    rowConditionExpectation:
+      sqlExpression: SAFE_CAST(NUM_DOCUMENTO AS FLOAT64) IS NOT NULL OR NUM_DOCUMENTO IS NULL
+  - column: NUM_DOCUMENTO
+    dimension: VALIDITY
+    name: longitud
+    description: Validar longitud mínima (5) y máxima (18) del número de documento
+    ignore_null: false
+    threshold: 0.98
+    rowConditionExpectation:
+      sqlExpression: (LENGTH(CAST(NUM_DOCUMENTO AS STRING)) >= 5 AND LENGTH(CAST(NUM_DOCUMENTO AS STRING)) <= 18) OR NUM_DOCUMENTO IS NULL
+  - column: NOM_CONTACTO
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DAT_FECHA_NACIMIENTO
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DAT_FECHA_NACIMIENTO
+    dimension: VALIDITY
+    name: formato-fecha
+    description: Validar formato de tipo fecha (YYYY-MM-DD)
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: (SAFE.PARSE_DATE('%Y-%m-%d', CAST(DAT_FECHA_NACIMIENTO AS STRING)) IS NOT NULL) OR DAT_FECHA_NACIMIENTO IS NULL
+  - column: DES_ESTADO_CIVIL_PARTICIPANTE
+    dimension: VALIDITY
+    name: no-numerico
+    description: El campo no debe contener datos númericos
+    ignore_null: false
+    threshold: 0.98
+    rowConditionExpectation:
+      sqlExpression: SAFE_CAST(DES_ESTADO_CIVIL_PARTICIPANTE AS FLOAT64) IS NULL
+  - column: DES_ESTADO_CIVIL_PARTICIPANTE
+    dimension: VALIDITY
+    name: lista-referencia
+    description: Valida los valores de la lista de referencia ( Casado, Unión libre, Soltero, Viudo, Separado, Divorciado)
+    ignore_null: true
+    threshold: 1.0
+    set_expectation:
+      values:
+        - Casado
+        - Unión libre
+        - Soltero
+        - Viudo
+        - Separado
+        - Divorciado
+  - column: EDAD
+    dimension: VALIDITY
+    name: dato-numerico
+    description: El dato debe ser númerico
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: SAFE_CAST(EDAD AS FLOAT64) IS NOT NULL OR EDAD IS NULL
+  - column: DES_GENERO
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DES_GENERO
+    dimension: VALIDITY
+    name: lista-referencia
+    description: Valida los valores de la lista de referencia (Masculino, Femenino)
+    ignore_null: true
+    threshold: 1.0
+    set_expectation:
+      values:
+        - Masculino
+        - Femenino
+  - column: IDENTIDAD_DE_GENERO
+    dimension: VALIDITY
+    name: lista-referencia
+    description: Valida los valores de la lista de referencia (Femenino, Masculino, No Binario)
+    ignore_null: true
+    threshold: 1.0
+    set_expectation:
+      values:
+        - Femenino
+        - Masculino
+        - No Binario
+  - column: DES_MOTIVO_REPRESENTACION
+    dimension: VALIDITY
+    name: lista-referencia
+    description: Valida los valores de la lista de referencia (Menor de edad, Interdicto, Tercero autorizado)
+    ignore_null: true
+    threshold: 1.0
+    set_expectation:
+      values:
+        - Menor de edad
+        - Interdicto
+        - Tercero autorizado
+  - column: DAT_FECHA_ACEPTACION_TRATAMIENTO
+    dimension: VALIDITY
+    name: formato-fecha
+    description: Validar tipo de campo Fecha
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: (SAFE.PARSE_DATE('%Y-%m-%d', CAST(DAT_FECHA_ACEPTACION_TRATAMIENTO AS STRING)) IS NOT NULL) OR DAT_FECHA_ACEPTACION_TRATAMIENTO IS NULL
+  - column: DES_MEDIO_CONTACTO_PREFERIDO
+    dimension: VALIDITY
+    name: lista-referencia
+    description: 'Si está diligenciado, debe validarse contra la lista: (Email, Teléfono móvil, Mensaje de Texto, Mensajería en físico)'
+    ignore_null: true
+    threshold: 1.0
+    set_expectation:
+      values:
+        - (Email
+        - Teléfono móvil
+        - Mensaje de Texto
+        - Mensajería en físico)
+  - column: EMAIL
+    dimension: VALIDITY
+    name: longitud
+    description: Validar longitud máxima de 80 caracteres, se pueden combinar letras y numeros
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: (LENGTH(CAST(EMAIL AS STRING)) <= 80) OR EMAIL IS NULL
+  - column: EMAIL
+    dimension: VALIDITY
+    name: formato-email
+    description: Validar que cumpla con una estructura de correo valida ( No puede contener espacios, no pueden haber dos o mas puntos seguidos, simbolos como , (coma), \ (barra invertida), etc)
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: REGEXP_CONTAINS(EMAIL, r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$') OR EMAIL IS NULL
+  - column: FLG_TELEFONO_CASA
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: FLG_TELEFONO_CASA
+    dimension: VALIDITY
+    name: dato-numerico
+    description: El campo solo debe contener datos númericos
+    ignore_null: false
+    threshold: 0.95
+    rowConditionExpectation:
+      sqlExpression: SAFE_CAST(FLG_TELEFONO_CASA AS FLOAT64) IS NOT NULL OR FLG_TELEFONO_CASA IS NULL
+  - column: FLG_TELEFONO_CASA
+    dimension: VALIDITY
+    name: longitud
+    description: Validar que mínimo tenga 7 dígitos para ser considerado completo
+    ignore_null: false
+    threshold: 0.95
+    rowConditionExpectation:
+      sqlExpression: (LENGTH(CAST(FLG_TELEFONO_CASA AS STRING)) >= 7) OR FLG_TELEFONO_CASA IS NULL
+  - column: NUM_MOVIL
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: NUM_MOVIL
+    dimension: VALIDITY
+    name: longitud
+    description: 'Validar longitud máxima de 15 digitos en total y minima de: 10'
+    ignore_null: false
+    threshold: 0.98
+    rowConditionExpectation:
+      sqlExpression: (LENGTH(CAST(NUM_MOVIL AS STRING)) >= 10 AND LENGTH(CAST(NUM_MOVIL AS STRING)) <= 15) OR NUM_MOVIL IS NULL
+  - column: NUM_MOVIL
+    dimension: VALIDITY
+    name: dato-numerico
+    description: El campo solo debe contener datos númericos
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: SAFE_CAST(NUM_MOVIL AS FLOAT64) IS NOT NULL OR NUM_MOVIL IS NULL
+  - column: DIR_CALLE
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: FLG_PARTICIPANTE_RESIDE_EXTERIOR
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DIR_PAIS_ENVIO
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DIR_PAIS_ENVIO
+    dimension: VALIDITY
+    name: no-numerico
+    description: Validar que no tenga datos númericos
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: SAFE_CAST(DIR_PAIS_ENVIO AS FLOAT64) IS NULL
+  - column: DES_CONDICION_PARTICIPANTE
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DES_CONDICION_PARTICIPANTE
+    dimension: VALIDITY
+    name: no-numerico
+    description: No debe contener datos númericos
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: SAFE_CAST(DES_CONDICION_PARTICIPANTE AS FLOAT64) IS NULL
+  - column: DES_CONDICION_PARTICIPANTE
+    dimension: VALIDITY
+    name: lista-referencia
+    description: Validar contra lista de referencia (Sano, Invalido)
+    ignore_null: true
+    threshold: 1.0
+    set_expectation:
+      values:
+        - Sano
+        - Inválido
+  - column: DES_ESTADO_PARTICIPANTE
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DES_ESTADO_PARTICIPANTE
+    dimension: VALIDITY
+    name: lista-referencia
+    description: 'Valida los valores en la lista de referencia: Activo o Bloqueado'
+    ignore_null: true
+    threshold: 1.0
+    set_expectation:
+      values:
+        - Activo
+        - Bloqueado
+  - column: DAT_FECHA_EXPEDICION
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DAT_FECHA_EXPEDICION
+    dimension: VALIDITY
+    name: formato-fecha
+    description: Validar formato de tipo fecha (YYYY-MM-DD)
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: (SAFE.PARSE_DATE('%Y-%m-%d', CAST(DAT_FECHA_EXPEDICION AS STRING)) IS NOT NULL) OR DAT_FECHA_EXPEDICION IS NULL

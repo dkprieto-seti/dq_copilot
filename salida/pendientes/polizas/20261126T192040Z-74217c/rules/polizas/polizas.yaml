@@ -1,0 +1,511 @@
+#
+# Reglas dominio de polizas
+# Vista: asu-data-dev.gcp_ds_asu_zona_consumo_interno_dominio_polizas_dev.VW_POLIZAS
+# Generado por DQ Copilot (ejecución 20261126T192040Z-74217c, 2026-11-26T19:21:51+00:00). Requiere revisión humana.
+#
+samplingPercent: 100
+rowFilter:
+rules:
+  - column: NUM_POLIZA
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: NUM_DOCUMENTO
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DES_TIPO_PARTICIPANTE
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DES_TIPO_PARTICIPANTE
+    dimension: VALIDITY
+    name: va-tipo-participante
+    description: 'Validar contra lista de referencia: Causante Compañera(o) permanente Hija(o) Cónyuge Madre Padre Compañera(o) Temporal Hermana(o) invalida(o)'
+    ignore_null: true
+    threshold: 1.0
+    set_expectation:
+      values:
+        - Causante
+        - Compañera(o) permanente
+        - Hija(o)
+        - Cónyuge
+        - Madre
+        - Padre
+        - Compañera(o) Temporal
+        - Hermana(o) invalida(o)
+  - column: VAL_PORCENTAJE_DERECHO_BENEFICIARIO
+    dimension: VALIDITY
+    name: va-porc-partipante
+    description: La suma de los porcentajes por póliza no sea menor a 100 ni mayor a 100
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: VAL_PORCENTAJE_DERECHO_BENEFICIARIO_TOTAL = 100
+  - column: VAL_PORCENTAJE_DERECHO_BENEFICIARIO
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: VAL_PORCENTAJE_DERECHO_BENEFICIARIO
+    dimension: VALIDITY
+    name: va-porc-num
+    description: El dato debe ser númerico
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: SAFE_CAST(VAL_PORCENTAJE_DERECHO_BENEFICIARIO AS FLOAT64) IS NOT NULL OR VAL_PORCENTAJE_DERECHO_BENEFICIARIO IS NULL
+  - column: FLG_CONYUGE_COMPANERO
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: FLG_CONYUGE_COMPANERO
+    dimension: VALIDITY
+    name: va-lista-conyuge
+    description: 'Los valores que puede tomar son: Si o No'
+    ignore_null: true
+    threshold: 1.0
+    set_expectation:
+      values:
+        - Si
+        - 'No'
+  - column: FLG_CONYUGE_COMPANERO
+    dimension: VALIDITY
+    name: va-conyuge
+    description: El valor debe ser Si, solo si el tipo de participante es Compañera(o) Temporal o Cónyuge, de lo contrario debe estar en No.
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: (UPPER(TRIM(DES_TIPO_PARTICIPANTE)) IN ('COMPAÑERA(O) TEMPORAL', 'CÓNYUGE') AND UPPER(TRIM(FLG_CONYUGE_COMPANERO)) = 'SI') OR (NOT (UPPER(TRIM(DES_TIPO_PARTICIPANTE)) IN ('COMPAÑERA(O)
+        TEMPORAL', 'CÓNYUGE')) AND UPPER(TRIM(FLG_CONYUGE_COMPANERO)) = 'NO')
+  - column: NOM_CAUSANTE
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: NOM_CAUSANTE
+    dimension: VALIDITY
+    name: va-nombre-cuenta
+    description: Validar que el nombre de la cuenta sea igual al participante de tipo Causante
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: NOT (UPPER(TRIM(DES_TIPO_PARTICIPANTE)) = 'CAUSANTE') OR (UPPER(TRIM(NOM_CAUSANTE)) IS NOT DISTINCT FROM UPPER(TRIM(NOM_PARTICIPANTES)))
+  - column: NOM_POLIZA
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: NOM_POLIZA
+    dimension: VALIDITY
+    name: va-cobertura-ingreso
+    description: Renta Vitalicia Inmediata Sobrevivencia Renta Vitalicia Inmediata Invalidez Renta Vitalicia Inmediata Vejez
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: NOM_POLIZA IN ('Renta Vitalicia Inmediata Sobrevivencia', 'Renta Vitalicia Inmediata Invalidez', 'Renta Vitalicia Inmediata Vejez') OR NOM_POLIZA IS NULL
+  - column: DES_COBERTURA
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DES_COBERTURA
+    dimension: VALIDITY
+    name: va-cobertura-actual
+    description: Renta Vitalicia Inmediata Sobrevivencia Renta Vitalicia Inmediata Invalidez Renta Vitalicia Inmediata Vejez
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: UPPER(TRIM(DES_COBERTURA)) IN ('RENTA VITALICIA INMEDIATA SOBREVIVENCIA', 'RENTA VITALICIA INMEDIATA INVALIDEZ', 'RENTA VITALICIA INMEDIATA VEJEZ') OR DES_COBERTURA IS NULL
+  - column: DES_ORIGEN_PRESTACION
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DES_ORIGEN_PRESTACION
+    dimension: VALIDITY
+    name: va-lista-origen
+    description: 'Valores que puede tomar: fallecimiento, inválidez, vejez'
+    ignore_null: true
+    threshold: 1.0
+    set_expectation:
+      values:
+        - Fallecimiento
+        - Invalidez
+        - Vejez
+  - column: DES_ORIGEN_PRESTACION
+    dimension: VALIDITY
+    name: va-origen
+    description: Si la cobertura de ingreso es inválidez o vejez, el origen no puede ser fallecimiento.
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: NOT (UPPER(TRIM(NOM_POLIZA)) IN ('INVALIDEZ', 'VEJEZ')) OR (UPPER(TRIM(DES_ORIGEN_PRESTACION)) <> 'FALLECIMIENTO' OR DES_ORIGEN_PRESTACION IS NULL)
+  - column: VAL_PORCENTAJE_INVALIDEZ
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo, solo aplica para participantes inválidos
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: UPPER(TRIM(DES_CONDICION_PARTICIPANTE)) IS DISTINCT FROM 'INVÁLIDO' OR VAL_PORCENTAJE_INVALIDEZ IS NOT NULL
+  - column: VAL_PORCENTAJE_INVALIDEZ
+    dimension: VALIDITY
+    name: va-porc-num
+    description: El campo debe ser númerico con dos decimales
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: SAFE_CAST(VAL_PORCENTAJE_INVALIDEZ AS FLOAT64) IS NOT NULL OR VAL_PORCENTAJE_INVALIDEZ IS NULL
+  - column: VAL_PORCENTAJE_INVALIDEZ
+    dimension: VALIDITY
+    name: va-porc-invalidez
+    description: Si la cobertura de ingreso es sobrevivencia, en el participante causante no debe existir porcentaje de inválidez.
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: NOT (NOM_POLIZA = 'Renta Vitalicia Inmediata Sobrevivencia' AND DES_TIPO_PARTICIPANTE = 'Causante') OR (VAL_PORCENTAJE_INVALIDEZ IS NULL)
+  - column: DES_ESTADO
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DES_ESTADO
+    dimension: VALIDITY
+    name: va-estado
+    description: 'Valores que puede tomar: vigente, anulada, revocada, finalizada'
+    ignore_null: true
+    threshold: 1.0
+    set_expectation:
+      values:
+        - Vigente
+        - Anulada
+        - Revocada
+        - Finalizada
+  - column: DES_SUBESTADO
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DES_SUBESTADO
+    dimension: VALIDITY
+    name: va-subestado
+    description: 'Valores que puede tomar: Inscrita OBP No Inscrita OBP Permanente Entregado Inscripción OBP Pendiente Inscripción OBP Reenviado OBP No Aplica Autorizada En Verificación OBP Rechazado OBP'
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: UPPER(TRIM(DES_SUBESTADO)) IN ('INSCRITA OBP', 'NO INSCRITA OBP PERMANENTE', 'ENTREGADO INSCRIPCIÓN OBP', 'PENDIENTE INSCRIPCIÓN OBP', 'REENVIADO OBP', 'NO APLICA', 'AUTORIZADA', 'EN
+        VERIFICACIÓN OBP', 'RECHAZADO OBP') OR DES_SUBESTADO IS NULL
+  - column: TIPO_DE_PROCESO
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: TIPO_DE_PROCESO
+    dimension: VALIDITY
+    name: va-tipo-proceso
+    description: 'Campo tipo texto que puede tomar los valores: Normal o Control de Saldo'
+    ignore_null: true
+    threshold: 1.0
+    set_expectation:
+      values:
+        - Normal
+        - Control de Saldo
+  - column: TIPO_DE_PROCESO
+    dimension: VALIDITY
+    name: va-fecha-proceso
+    description: Si es una póliza normal, la fecha de causación debe ser superior o igual al 1 de enero de 2023
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: NOT (UPPER(TRIM(TIPO_DE_PROCESO)) = 'NORMAL') OR (DAT_FECHA_CAUSACION_DERECHO IS NOT NULL AND DAT_FECHA_CAUSACION_DERECHO >= '2023-01-01')
+  - column: DAT_FECHA_EXPEDICION
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DAT_FECHA_EXPEDICION
+    dimension: VALIDITY
+    name: va-formato-fecha
+    description: Validar tipo de campo Fecha
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: (SAFE.PARSE_DATE('%Y-%m-%d', CAST(DAT_FECHA_EXPEDICION AS STRING)) IS NOT NULL) OR DAT_FECHA_EXPEDICION IS NULL
+  - column: DAT_FECHA_EXPIRACION_POLIZA
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DAT_FECHA_EXPIRACION_POLIZA
+    dimension: VALIDITY
+    name: va-formato-fecha
+    description: Validar tipo de campo Fecha
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: (SAFE.PARSE_DATE('%Y-%m-%d', CAST(DAT_FECHA_EXPIRACION_POLIZA AS STRING)) IS NOT NULL) OR DAT_FECHA_EXPIRACION_POLIZA IS NULL
+  - dimension: VALIDITY
+    name: va-fecha-expiracion
+    description: Validar que la fecha de expiración de la póliza sea igual a la fecha de expiración del participante activo más vitalicio
+    sqlAssertion:
+      sqlStatement: SELECT NUM_POLIZA FROM ${data()} GROUP BY NUM_POLIZA HAVING NOT (CAST(ANY_VALUE(DAT_FECHA_EXPIRACION_POLIZA) AS DATE) = MAX(DAT_FECHA_EXPIRACION_PERSONA))
+  - column: DAT_FECHA_CAUSACION_DERECHO
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DAT_FECHA_CAUSACION_DERECHO
+    dimension: VALIDITY
+    name: va-formato-fecha
+    description: Validar tipo de campo Fecha
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: (SAFE.PARSE_DATE('%Y-%m-%d', CAST(DAT_FECHA_CAUSACION_DERECHO AS STRING)) IS NOT NULL) OR DAT_FECHA_CAUSACION_DERECHO IS NULL
+  - column: DAT_FECHA_CAUSACION_DERECHO
+    dimension: VALIDITY
+    name: va-fecha-causacion
+    description: Si el origen es invalidez, debe ser igual a la fecha de dictamen del participante causante de la póliza. Si el origen es fallecimiento, debe ser igual a la fecha del fallecimiento de la
+      póliza
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: (NOT (UPPER(TRIM(DES_ORIGEN_PRESTACION)) = 'INVALIDEZ') OR (DAT_FECHA_CAUSACION_DERECHO IS NOT DISTINCT FROM SAFE_CAST(DAT_FECHA_DICTAMEN AS DATE))) AND (NOT (UPPER(TRIM(DES_ORIGEN_PRESTACION))
+        = 'FALLECIMIENTO') OR (DAT_FECHA_CAUSACION_DERECHO IS NOT DISTINCT FROM DAT_FECHA_FALLECIMIENTO))
+  - column: DAT_FECHA_DICTAMEN
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo, solo aplica para participantes inválidos
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: COALESCE(NOT (UPPER(TRIM(DES_CONDICION_PARTICIPANTE)) = 'INVÁLIDO'), FALSE) OR DAT_FECHA_DICTAMEN IS NOT NULL
+  - column: DAT_FECHA_DICTAMEN
+    dimension: VALIDITY
+    name: va-formato-fecha
+    description: Validar tipo de campo Fecha
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: (SAFE.PARSE_DATE('%Y-%m-%d', CAST(DAT_FECHA_DICTAMEN AS STRING)) IS NOT NULL) OR DAT_FECHA_DICTAMEN IS NULL
+  - column: DAT_FECHA_FINALIZACION
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: 'El campo no puede estar vacio o ser nulo, aplica solo para las pólizas: Finalizadas, anuladas o revocadas'
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: COALESCE(UPPER(TRIM(DES_ESTADO)) NOT IN ('FINALIZADA', 'ANULADA', 'REVOCADA'), FALSE) OR DAT_FECHA_FINALIZACION IS NOT NULL
+  - column: DAT_FECHA_FINALIZACION
+    dimension: VALIDITY
+    name: va-formato-fecha
+    description: Validar tipo de campo Fecha
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: (SAFE.PARSE_DATE('%Y-%m-%d', CAST(DAT_FECHA_FINALIZACION AS STRING)) IS NOT NULL) OR DAT_FECHA_FINALIZACION IS NULL
+  - column: DES_RAZON_FINALIZACION
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: 'El campo no puede estar vacio o ser nulo, aplica solo para las pólizas: Finalizadas, anuladas o revocadas'
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: COALESCE(NOT (UPPER(TRIM(DES_ESTADO)) IN ('FINALIZADA', 'ANULADA', 'REVOCADA')), FALSE) OR NULLIF(TRIM(CAST(DES_RAZON_FINALIZACION AS STRING)), '') IS NOT NULL
+  - column: DES_RAZON_FINALIZACION
+    dimension: VALIDITY
+    name: va-razon-fin
+    description: 'Valores que puede tomar: Cuando se finaliza la póliza validar: Fallecimiento último beneficiario de ley, Recalificación de invalidez, Negación de la sustitución pnesional. Cuando se anula:
+      Expedida por error, Parámetros errados, Fraude detectado'
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: ((NOT (UPPER(TRIM(DES_ESTADO)) = 'FINALIZADA') OR UPPER(TRIM(DES_RAZON_FINALIZACION)) IN ('FALLECIMIENTO ÚLTIMO BENEFICIARIO DE LEY', 'RECALIFICACIÓN DE INVALIDEZ', 'NEGACIÓN DE LA
+        SUSTITUCIÓN PNESIONAL')) AND (NOT (UPPER(TRIM(DES_ESTADO)) = 'ANULADA') OR UPPER(TRIM(DES_RAZON_FINALIZACION)) IN ('EXPEDIDA POR ERROR', 'PARÁMETROS ERRADOS', 'FRAUDE DETECTADO')))
+  - column: DAT_FECHA_EXPIRACION_PERSONA
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DAT_FECHA_EXPIRACION_PERSONA
+    dimension: VALIDITY
+    name: va-fecha-expiracion
+    description: 'Validar que la fecha sea igual a: 110 años más de la fecha de nacimiento del participante. Aplica para todos, menos para: Hijos Sanos y Compañeros/Conyuge temporal. Hijo Sano: Validar
+      que la fecha sea hasta que ese participante cumpla los 25 años Cónyuge o Compañera(o) Temporal: Validar que la fecha sea 20 años a partir de la fecha de causación del derecho'
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: DAT_FECHA_EXPIRACION_PERSONA IS NOT DISTINCT FROM (CASE WHEN UPPER(TRIM(DES_TIPO_PARTICIPANTE)) = 'HIJA(O)' THEN DATE_ADD(DAT_FECHA_NACIMIENTO, INTERVAL 25 YEAR) WHEN UPPER(TRIM(FLG_CONYUGE_COMPANERO))
+        = 'SI' THEN DATE_ADD(DAT_FECHA_CAUSACION_DERECHO, INTERVAL 20 YEAR) ELSE DATE_ADD(DAT_FECHA_NACIMIENTO, INTERVAL 110 YEAR) END)
+  - column: DAT_FECHA_FALLECIMIENTO
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: Los participantes de tipo Causante de Sobrevivencia deben tener el campo diligenciado. Para los beneficiarios aplica cuando el estado del participante sea igual a finalizado.
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: COALESCE(NOT ((UPPER(TRIM(DES_TIPO_PARTICIPANTE)) = 'CAUSANTE' AND UPPER(TRIM(NOM_POLIZA)) LIKE '%SOBREVIVENCIA%') OR (UPPER(TRIM(DES_TIPO_PARTICIPANTE)) <> 'CAUSANTE' AND UPPER(TRIM(DES_ESTADO_PARTICIPANTE))
+        = 'FINALIZADO')), FALSE) OR DAT_FECHA_FALLECIMIENTO IS NOT NULL
+  - column: DAT_FECHA_FALLECIMIENTO
+    dimension: VALIDITY
+    name: va-formato-fecha
+    description: Validar tipo de campo Fecha
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: (SAFE.PARSE_DATE('%Y-%m-%d', CAST(DAT_FECHA_FALLECIMIENTO AS STRING)) IS NOT NULL) OR DAT_FECHA_FALLECIMIENTO IS NULL
+  - column: DES_AFP_ORIGEN
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: DES_AFP_ORIGEN
+    dimension: VALIDITY
+    name: va-afp
+    description: 'Valores posibles: Protección S.A.'
+    ignore_null: true
+    threshold: 1.0
+    set_expectation:
+      values:
+        - Protección S.A.
+  - column: FLG_SUSTITUCION_PENSIONAL
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: FLG_SUSTITUCION_PENSIONAL
+    dimension: VALIDITY
+    name: va-origen-sustitucion
+    description: Debe estar marcado (true) cuando la cobertura inicial sea vejez o invalidez y la cobertura actual en sobrevivencia. En caso contrario no deberia estar marcado (false).
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: (UPPER(TRIM(DES_ORIGEN_PRESTACION)) IN ('VEJEZ', 'INVALIDEZ') AND UPPER(TRIM(DES_COBERTURA)) = 'SOBREVIVENCIA' AND UPPER(TRIM(FLG_SUSTITUCION_PENSIONAL)) = 'SI') OR (NOT (UPPER(TRIM(DES_ORIGEN_PRESTACION))
+        IN ('VEJEZ', 'INVALIDEZ') AND UPPER(TRIM(DES_COBERTURA)) = 'SOBREVIVENCIA') AND UPPER(TRIM(FLG_SUSTITUCION_PENSIONAL)) = 'NO')
+  - column: NUM_MESADAS
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: NUM_MESADAS
+    dimension: VALIDITY
+    name: va-num-mesadas
+    description: 'Valores posibles: 13 o 14'
+    ignore_null: true
+    threshold: 1.0
+    set_expectation:
+      values:
+        - '13'
+        - '14'
+  - column: VAL_IBL
+    dimension: COMPLETENESS
+    name: debe-estar-marcado-true-cuando-la-cobertura-inicial-sea-vejez-o
+    description: El campo no puede estar vacio o ser nulo, aplica para sobrevivencia e invalidez, vejez NO.
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: NOT (COALESCE(UPPER(TRIM(DES_ORIGEN_PRESTACION)) IN ('FALLECIMIENTO', 'INVALIDEZ'), FALSE)) OR NULLIF(TRIM(CAST(VAL_IBL AS STRING)), '') IS NOT NULL
+  - column: VAL_IBL
+    dimension: VALIDITY
+    name: va-dato-numerico
+    description: Validar que el campo sea numérico
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: SAFE_CAST(VAL_IBL AS FLOAT64) IS NOT NULL OR VAL_IBL IS NULL
+  - column: VAL_MONTO_PRIMA
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: VAL_MONTO_PRIMA
+    dimension: VALIDITY
+    name: va-dato-numerico
+    description: El campo debe ser numérico
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: SAFE_CAST(VAL_MONTO_PRIMA AS FLOAT64) IS NOT NULL OR VAL_MONTO_PRIMA IS NULL
+  - column: VAL_VALOR_MESADA
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: VAL_VALOR_MESADA
+    dimension: VALIDITY
+    name: va-dato-numerico
+    description: El campo debe ser numérico
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: SAFE_CAST(VAL_VALOR_MESADA AS FLOAT64) IS NOT NULL OR VAL_VALOR_MESADA IS NULL
+  - column: VAL_VALOR_MESADA
+    dimension: VALIDITY
+    name: va-valor-mesada
+    description: El valor no debe ser inferior al SMLV actual
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: VAL_VALOR_MESADA IS NULL OR SAFE_CAST(VAL_VALOR_MESADA AS NUMERIC) >= VAL_SMLV
+  - column: NUM_REFERENCIA_PAGO
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: NUM_REFERENCIA_PAGO
+    dimension: VALIDITY
+    name: va-dato-numerico
+    description: El campo debe ser numérico
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: SAFE_CAST(NUM_REFERENCIA_PAGO AS FLOAT64) IS NOT NULL OR NUM_REFERENCIA_PAGO IS NULL
+  - column: VAL_MESADA_ACTUAL
+    dimension: COMPLETENESS
+    name: no-nulo
+    description: El campo no puede estar vacio o ser nulo
+    threshold: 1.0
+    non_null_expectation: {}
+  - column: VAL_MESADA_ACTUAL
+    dimension: VALIDITY
+    name: va-dato-numerico
+    description: El campo debe ser numérico
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: SAFE_CAST(VAL_MESADA_ACTUAL AS FLOAT64) IS NOT NULL OR VAL_MESADA_ACTUAL IS NULL
+  - column: VAL_MESADA_ACTUAL
+    dimension: VALIDITY
+    name: va-pago-bruto
+    description: El valor debe coincidir con la multiplicación del valor de la mesada por el valor del porcentaje de participación que tiene el participante
+    ignore_null: false
+    threshold: 1.0
+    rowConditionExpectation:
+      sqlExpression: VAL_MESADA_ACTUAL IS NULL OR (VAL_MESADA_ACTUAL = VAL_VALOR_MESADA * VAL_PORCENTAJE_DERECHO_BENEFICIARIO)

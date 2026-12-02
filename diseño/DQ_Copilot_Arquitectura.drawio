@@ -1,0 +1,130 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36">
+  <diagram id="dq-architecture" name="Arquitectura DQ Copilot">
+    <mxGraphModel dx="1414" dy="777" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1160" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#0F172A;strokeColor=#0F172A;strokeWidth=1.5;fontColor=#FFFFFF;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;spacing=8;fontSize=23;fontStyle=1;" value="DQ COPILOT  |  Arquitectura de automatización de reglas de calidad" vertex="1">
+          <mxGeometry height="55" width="1590" x="45" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#DBEAFE;strokeColor=#93C5FD;strokeWidth=1.5;fontColor=#1D4ED8;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;spacing=8;fontStyle=1;" value="Proceso existente" vertex="1">
+          <mxGeometry height="36" width="490" x="55" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="sub2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EDE9FE;strokeColor=#C4B5FD;strokeWidth=1.5;fontColor=#6D28D9;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;spacing=8;fontStyle=1;" value="Nuevo proceso programado — DQ Copilot" vertex="1">
+          <mxGeometry height="36" width="1040" x="580" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="excel" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EFF6FF;strokeColor=#93C5FD;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;spacing=8;" value="Plantilla Excel&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Atributos y reglas de negocio&lt;/font&gt;" vertex="1">
+          <mxGeometry height="68" width="375" x="105" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="gcsin" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EFF6FF;strokeColor=#93C5FD;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;spacing=8;" value="Cloud Storage&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Bucket de entrada&lt;/font&gt;" vertex="1">
+          <mxGeometry height="68" width="375" x="105" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="ingest" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EFF6FF;strokeColor=#93C5FD;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;spacing=8;" value="Cloud Function · Ingesta&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Lectura, validación y carga&lt;/font&gt;" vertex="1">
+          <mxGeometry height="68" width="375" x="105" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="bq" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#DBEAFE;strokeColor=#60A5FA;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;spacing=8;fontStyle=1;" value="BigQuery&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Dominios · atributos · reglas · dimensiones&lt;br&gt;Descripciones y esquema de tablas&lt;/font&gt;" vertex="1">
+          <mxGeometry height="94" width="375" x="105" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="sched" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F5F3FF;strokeColor=#C4B5FD;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;spacing=8;" value="Cloud Scheduler&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Ejecución periódica (cron)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="68" width="330" x="635" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="copilot" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F5F3FF;strokeColor=#A78BFA;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;spacing=8;fontStyle=1;" value="Cloud Function · DQ Copilot&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Consulta BigQuery y orquesta generación&lt;/font&gt;" vertex="1">
+          <mxGeometry height="72" width="330" x="635" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="decision" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#FDBA74;strokeWidth=1.7;fontColor=#0F172A;fontFamily=Arial;fontSize=13;align=center;verticalAlign=middle;spacing=6;" value="¿Regla en&lt;br&gt;catálogo estándar?" vertex="1">
+          <mxGeometry height="112" width="250" x="675" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="templates" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ECFDF5;strokeColor=#6EE7B7;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;spacing=8;" value="Catálogo de reglas Python&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;No nulo · rango · lista · numérico&lt;br&gt;Generación determinística&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="360" x="550" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="gemini" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FDF2F8;strokeColor=#F9A8D4;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;spacing=8;" value="Vertex AI · Gemini (API)&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Reglas complejas de negocio&lt;br&gt;SQL + explicación + casos PASS/FAIL&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="390" x="1000" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="merge" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F5F3FF;strokeColor=#A78BFA;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;spacing=8;" value="Consolidación de todas las reglas&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Normalización a estructura común&lt;/font&gt;" vertex="1">
+          <mxGeometry height="68" width="410" x="750" y="715" as="geometry" />
+        </mxCell>
+        <mxCell id="validation" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FEFCE8;strokeColor=#FDE047;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;spacing=8;" value="Validación automática&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Campos, tipos, estructura, SQL y pruebas&lt;br&gt;Errores → reporte; no publicar si falla&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="410" x="750" y="824" as="geometry" />
+        </mxCell>
+        <mxCell id="yaml" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ECFDF5;strokeColor=#6EE7B7;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;spacing=8;fontStyle=1;" value="Generador YAML&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Un archivo completo por dominio / versión&lt;/font&gt;" vertex="1">
+          <mxGeometry height="66" width="410" x="750" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="out" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#DCFCE7;strokeColor=#4ADE80;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;spacing=8;" value="Cloud Storage · Salida&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;gs://bucket-dq-copilot/approved/&amp;lt;dominio&amp;gt;/&lt;br&gt;reglas_calidad.yaml&lt;/font&gt;" vertex="1">
+          <mxGeometry height="75" width="360" x="1250" y="945.5" as="geometry" />
+        </mxCell>
+        <mxCell id="review" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;spacing=8;" value="Revisión y aprobación humana&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Antes de desplegar reglas&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="360" x="1250" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="deploy" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;spacing=8;" value="Jenkins + Terraform → Dataplex&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Integración posterior (fuera del MVP)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="360" x="1250" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Arial;fontSize=14;align=center;verticalAlign=middle;spacing=8;fontSize=13;" value="Control de publicación: si una regla no pasa la validación, generar reporte de errores y conservar el último YAML aprobado. Registrar versión, ejecución y resultado." vertex="1">
+          <mxGeometry height="65" width="1540" x="70" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="excel" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;fontFamily=Arial;fontSize=12;fontColor=#64748B;labelBackgroundColor=#FFFFFF;" target="gcsin" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="gcsin" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;fontFamily=Arial;fontSize=12;fontColor=#64748B;labelBackgroundColor=#FFFFFF;" target="ingest" value="Evento GCS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="ingest" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;fontFamily=Arial;fontSize=12;fontColor=#64748B;labelBackgroundColor=#FFFFFF;" target="bq" value="Carga">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="sched" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;fontFamily=Arial;fontSize=12;fontColor=#64748B;labelBackgroundColor=#FFFFFF;" target="copilot" value="HTTP / OIDC">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="copilot" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;fontFamily=Arial;fontSize=12;fontColor=#64748B;labelBackgroundColor=#FFFFFF;" target="decision" value="Reglas">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="decision" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;fontFamily=Arial;fontSize=12;fontColor=#64748B;labelBackgroundColor=#FFFFFF;" target="templates" value="Sí">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="730" y="530" />
+              <mxPoint x="730" y="530" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="decision" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#BE185D;fontFamily=Arial;fontSize=12;fontColor=#BE185D;labelBackgroundColor=#FFFFFF;" target="gemini" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="templates" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;fontFamily=Arial;fontSize=12;fontColor=#64748B;labelBackgroundColor=#FFFFFF;" target="merge" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="gemini" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#BE185D;fontFamily=Arial;fontSize=12;fontColor=#BE185D;labelBackgroundColor=#FFFFFF;" target="merge" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="merge" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;fontFamily=Arial;fontSize=12;fontColor=#64748B;labelBackgroundColor=#FFFFFF;" target="validation" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="validation" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;fontFamily=Arial;fontSize=12;fontColor=#64748B;labelBackgroundColor=#FFFFFF;" target="yaml" value="OK">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="yaml" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;fontFamily=Arial;fontSize=12;fontColor=#64748B;labelBackgroundColor=#FFFFFF;" target="out" value="Publicación">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="out" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;fontFamily=Arial;fontSize=12;fontColor=#64748B;labelBackgroundColor=#FFFFFF;" target="review" value="Revisión">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="review" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#64748B;fontFamily=Arial;fontSize=12;fontColor=#64748B;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;" target="deploy" value="Aprobación">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ebq" edge="1" parent="1" source="bq" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2563EB;fontFamily=Arial;fontSize=12;fontColor=#2563EB;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;" target="copilot" value="Consulta de metadatos">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="515" y="570" />
+              <mxPoint x="515" y="321" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="econtext" edge="1" parent="1" source="bq" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#94A3B8;fontFamily=Arial;fontSize=12;fontColor=#94A3B8;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;" target="gemini" value="Contexto de columnas (vía Function)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="510" y="685" />
+              <mxPoint x="1195" y="685" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
